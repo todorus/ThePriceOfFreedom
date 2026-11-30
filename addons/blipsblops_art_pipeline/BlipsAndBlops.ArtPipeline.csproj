@@ -1,0 +1,17 @@
+<Project Sdk="Godot.NET.Sdk/4.7.1">
+  <!--
+    Boundary check for the art pipeline editor plugin. Godot registers C# scripts only from the game assembly,
+    so these sources compile into InteractiveFiction; this project compiles the same files against GodotSharp alone,
+    so a reference to game code or to the rest of blipsblops fails the solution build. Godot never loads its
+    output; BlipsAndBlops.ArtPipeline.Tests tests its models/ through it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Never loaded by Godot, so it needs no res:// script paths. -->
+    <GodotDisabledSourceGenerators>ScriptPathAttribute</GodotDisabledSourceGenerators>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" />
+  </ItemGroup>
+</Project>

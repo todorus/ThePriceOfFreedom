@@ -1,0 +1,20 @@
+<Project Sdk="Godot.NET.Sdk/4.7.1">
+  <!--
+    Boundary check for the Godot half of blipsblops (everything outside */models/). Godot registers C# scripts
+    only from the game assembly, so these sources compile into InteractiveFiction; this project compiles the same
+    files against GodotSharp and BlipsAndBlops alone, so a reference to game code fails the solution build.
+    Its output is never loaded.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- Never loaded by Godot, so it needs no res:// script paths. -->
+    <GodotDisabledSourceGenerators>ScriptPathAttribute</GodotDisabledSourceGenerators>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="*/models/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="BlipsAndBlops.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c7gameoptsscn"]
+
+[ext_resource type="Script" uid="uid://dodif0mkqu5hi" path="res://src/options/nodes/GameOptionsNode.cs" id="1_node"]
+[ext_resource type="Resource" uid="uid://c7gameoptsdef" path="res://content/options/game_options.tres" id="2_defaults"]
+
+[node name="GameOptions" type="Node"]
+script = ExtResource("1_node")
+Defaults = ExtResource("2_defaults")

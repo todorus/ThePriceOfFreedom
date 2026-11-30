@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://c9storyimport"]
+
+[ext_resource type="Script" uid="uid://dyfrtf0prs068" path="res://src/menu/nodes/StoryImportNode.cs" id="1_import"]
+[ext_resource type="PackedScene" uid="uid://c7citymapscn" path="res://scenes/city_map.tscn" id="2_map"]
+[ext_resource type="Script" uid="uid://b6n8nt5hwe0kr" path="res://src/menu/nodes/ToastNode.cs" id="3_toast"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.32, 0.06, 0.1, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.3, 0.4, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="StoryImport" type="VBoxContainer"]
+script = ExtResource("1_import")
+CityMap = ExtResource("2_map")
+
+[node name="Import" type="Button" parent="."]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Import ink JSON…"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Import ink JSON"
+ok_button_text = "Import"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; Ink JSON")
+use_native_dialog = true
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Loading" type="ColorRect" parent="Overlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Overlay/Loading"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Overlay/Loading/Center"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Overlay/Loading/Center/Box"]
+layout_mode = 2
+text = "Loading story…"
+horizontal_alignment = 1
+
+[node name="Progress" type="ProgressBar" parent="Overlay/Loading/Center/Box"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+mouse_filter = 2
+show_percentage = false
+indeterminate = true
+
+[node name="Toast" type="PanelContainer" parent="Overlay"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -48.0
+offset_right = 260.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+script = ExtResource("3_toast")
+
+[node name="Message" type="Label" parent="Overlay/Toast"]
+custom_minimum_size = Vector2(488, 0)
+layout_mode = 2
+autowrap_mode = 3
+
+[connection signal="pressed" from="Import" to="FileDialog" method="popup_file_dialog"]
+[connection signal="file_selected" from="FileDialog" to="." method="Import"]
+[connection signal="Busy" from="." to="Import" method="set_disabled"]
+[connection signal="Busy" from="." to="Overlay/Loading" method="set_visible"]
+[connection signal="ToastShown" from="." to="Overlay/Toast" method="ShowMessage"]
+[connection signal="MessageChanged" from="Overlay/Toast" to="Overlay/Toast/Message" method="set_text"]

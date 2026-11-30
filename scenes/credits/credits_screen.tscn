@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://bcreditsscrn1"]
+
+[ext_resource type="Script" uid="uid://bui62hgygyigc" path="res://src/credits/nodes/CreditsScreenNode.cs" id="1_screen"]
+[ext_resource type="Resource" uid="uid://bcreditsgame1" path="res://content/credits/credits.tres" id="2_credits"]
+[ext_resource type="Script" uid="uid://dhhb2xwsm4wa7" path="res://src/credits/nodes/CreditsRollNode.cs" id="3_roll"]
+[ext_resource type="Script" uid="uid://bgpqctn8npjvl" path="res://src/credits/nodes/CreditsListNode.cs" id="4_list"]
+[ext_resource type="PackedScene" uid="uid://bcreditentry1" path="res://scenes/credits/credit_entry.tscn" id="5_entry"]
+[ext_resource type="FontFile" uid="uid://cegfc4o7xou3g" path="res://content/fonts/blinker/Blinker-SemiBold.ttf" id="6_title"]
+[ext_resource type="FontFile" uid="uid://iatpy4mmuhi1" path="res://content/fonts/blinker/Blinker-Light.ttf" id="7_subtitle"]
+[ext_resource type="Script" uid="uid://csfqbvkp4oplh" path="res://src/credits/nodes/CreditVoiceNode.cs" id="8_voice"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Roll/Header/Title:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Roll/Header/Subtitle:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "open"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Roll/Header/Title:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Roll/Header/Subtitle:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_close"]
+resource_name = "close"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_credits"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"close": SubResource("Animation_close"),
+&"open": SubResource("Animation_open")
+}
+
+[node name="CreditsScreen" type="Control"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+Credits = ExtResource("2_credits")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Roll" type="Container" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_roll")
+
+[node name="Header" type="VBoxContainer" parent="Roll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Roll/Header"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_title")
+theme_override_font_sizes/font_size = 64
+text = "Title"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Roll/Header"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_subtitle")
+theme_override_font_sizes/font_size = 40
+text = "a game by"
+horizontal_alignment = 1
+
+[node name="People" type="VBoxContainer" parent="Roll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+script = ExtResource("4_list")
+Entry = ExtResource("5_entry")
+
+[node name="Voice" type="AudioStreamPlayer" parent="."]
+bus = &"Voice"
+script = ExtResource("8_voice")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_credits")
+}
+
+[connection signal="TitleChanged" from="." to="Roll/Header/Title" method="set_text"]
+[connection signal="SubtitleChanged" from="." to="Roll/Header/Subtitle" method="set_text"]
+[connection signal="PeopleChanged" from="." to="Roll/People" method="ShowCredits"]
+[connection signal="PeopleChanged" from="." to="Roll" method="ShowCredits"]
+[connection signal="PeopleChanged" from="." to="Voice" method="ShowCredits"]
+[connection signal="Opened" from="." to="AnimationPlayer" method="play" binds= ["open"]]
+[connection signal="RollStarted" from="." to="Roll" method="Start"]
+[connection signal="Closing" from="." to="AnimationPlayer" method="play" binds= ["close"]]
+[connection signal="Closing" from="." to="Voice" method="Silence"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]
+[connection signal="Finished" from="Roll" to="." method="OnRollFinished"]
+[connection signal="PairStarted" from="Roll" to="Voice" method="PlayPair"]
+[connection signal="PairStarted" from="Roll" to="Roll/People" method="ShowPair"]
+[connection signal="CreditShown" from="Roll" to="." method="OnCreditShown"]
+[connection signal="Heard" from="Voice" to="Roll" method="OnHeard"]

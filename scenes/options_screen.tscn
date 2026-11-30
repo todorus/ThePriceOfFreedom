@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://c7optscrnscn"]
+
+[ext_resource type="Script" uid="uid://bara4rolcajow" path="res://src/options/nodes/OptionsScreenNode.cs" id="1_screen"]
+
+[node name="OptionsScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Rows" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+text = "Options"
+horizontal_alignment = 1
+
+[node name="MusicLabel" type="Label" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/Margin/Rows"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../VoiceSlider")
+focus_next = NodePath("../VoiceSlider")
+focus_previous = NodePath(".")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VoiceLabel" type="Label" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+text = "Voice"
+
+[node name="VoiceSlider" type="HSlider" parent="Center/Panel/Margin/Rows"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../MusicSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../EngineSlider")
+focus_next = NodePath("../EngineSlider")
+focus_previous = NodePath("../MusicSlider")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="EngineLabel" type="Label" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+text = "Engine"
+
+[node name="EngineSlider" type="HSlider" parent="Center/Panel/Margin/Rows"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../VoiceSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Back")
+focus_next = NodePath("../Back")
+focus_previous = NodePath("../VoiceSlider")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Back" type="Button" parent="Center/Panel/Margin/Rows"]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../EngineSlider")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath(".")
+focus_previous = NodePath("../EngineSlider")
+text = "Back"
+
+[connection signal="value_changed" from="Center/Panel/Margin/Rows/MusicSlider" to="." method="OnMusicVolumeChanged"]
+[connection signal="value_changed" from="Center/Panel/Margin/Rows/VoiceSlider" to="." method="OnVoiceVolumeChanged"]
+[connection signal="value_changed" from="Center/Panel/Margin/Rows/EngineSlider" to="." method="OnEngineVolumeChanged"]
+[connection signal="MusicVolumeChanged" from="." to="Center/Panel/Margin/Rows/MusicSlider" method="set_value_no_signal"]
+[connection signal="VoiceVolumeChanged" from="." to="Center/Panel/Margin/Rows/VoiceSlider" method="set_value_no_signal"]
+[connection signal="EngineVolumeChanged" from="." to="Center/Panel/Margin/Rows/EngineSlider" method="set_value_no_signal"]
+[connection signal="pressed" from="Center/Panel/Margin/Rows/Back" to="." method="Close"]
+[connection signal="Opened" from="." to="Center/Panel/Margin/Rows/MusicSlider" method="grab_focus"]

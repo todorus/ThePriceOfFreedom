@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://c8inputkbmse"]
+
+[ext_resource type="Texture2D" uid="uid://bo3ot6sgsq1r0" path="res://content/input/keyboard_arrow_up_outline.svg" id="1_u6cwr"]
+[ext_resource type="Texture2D" uid="uid://wlhboa52bmj5" path="res://content/input/keyboard_arrow_left_outline.svg" id="2_cxgtu"]
+[ext_resource type="Texture2D" uid="uid://461l45n4tara" path="res://content/input/keyboard_arrow_down_outline.svg" id="3_phjbt"]
+[ext_resource type="Texture2D" uid="uid://rnts0ha8fusq" path="res://content/input/keyboard_arrow_right.svg" id="4_8ygdb"]
+[ext_resource type="Texture2D" uid="uid://bto1pm34jr016" path="res://content/input/keyboard_arrow_left.svg" id="5_1087q"]
+[ext_resource type="Texture2D" uid="uid://5eli7tpr6m1b" path="res://content/input/keyboard_arrow_right_outline.svg" id="6_stfa6"]
+[ext_resource type="Texture2D" uid="uid://b4l2qi5aywcjt" path="res://content/input/keyboard_arrow_up.svg" id="7_lmk1y"]
+[ext_resource type="Texture2D" uid="uid://dbi6oqad11d50" path="res://content/input/keyboard_arrow_down.svg" id="8_a5mab"]
+[ext_resource type="Script" uid="uid://d125j3at1m0x" path="res://src/controls/nodes/InputInstructionNode.cs" id="9_instruction"]
+[ext_resource type="Script" uid="uid://dcv0v2id8p3rj" path="res://addons/blipsblops/util/MirroredTextureNode.cs" id="10_mirror"]
+
+[node name="KeyboardMouse" type="VBoxContainer" unique_id=632903492]
+offset_right = 480.0
+offset_bottom = 103.0
+mouse_filter = 2
+script = ExtResource("9_instruction")
+
+[node name="Accelerate" type="HBoxContainer" parent="." unique_id=641150842]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="KeyIcons" type="VBoxContainer" parent="Accelerate" unique_id=671096933]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Up" type="TextureRect" parent="Accelerate/KeyIcons" unique_id=1886317309]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("1_u6cwr")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Bottom" type="HBoxContainer" parent="Accelerate/KeyIcons" unique_id=136454604]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Left" type="TextureRect" parent="Accelerate/KeyIcons/Bottom" unique_id=202463071]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("2_cxgtu")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("10_mirror")
+MirroredTexture = ExtResource("5_1087q")
+
+[node name="Down" type="TextureRect" parent="Accelerate/KeyIcons/Bottom" unique_id=1435130639]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("3_phjbt")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Accelerate/KeyIcons/Bottom" unique_id=830330322]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("4_8ygdb")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("10_mirror")
+MirroredTexture = ExtResource("6_stfa6")
+
+[node name="Label" type="Label" parent="Accelerate" unique_id=1373102147]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Accelerate"
+uppercase = true
+
+[node name="Brake" type="HBoxContainer" parent="." unique_id=597402550]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="KeyIcons" type="VBoxContainer" parent="Brake" unique_id=207764416]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Up" type="TextureRect" parent="Brake/KeyIcons" unique_id=551311324]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("1_u6cwr")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Bottom" type="HBoxContainer" parent="Brake/KeyIcons" unique_id=752668533]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Left" type="TextureRect" parent="Brake/KeyIcons/Bottom" unique_id=1636989074]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("5_1087q")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("10_mirror")
+MirroredTexture = ExtResource("2_cxgtu")
+
+[node name="Down" type="TextureRect" parent="Brake/KeyIcons/Bottom" unique_id=68592320]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("3_phjbt")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Brake/KeyIcons/Bottom" unique_id=1954744584]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("6_stfa6")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("10_mirror")
+MirroredTexture = ExtResource("4_8ygdb")
+
+[node name="Label" type="Label" parent="Brake" unique_id=1207250371]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Brake"
+uppercase = true
+
+[node name="Steer" type="HBoxContainer" parent="." unique_id=1087924548]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="KeyIcons" type="VBoxContainer" parent="Steer" unique_id=1555404873]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Up" type="TextureRect" parent="Steer/KeyIcons" unique_id=325167884]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("7_lmk1y")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Bottom" type="HBoxContainer" parent="Steer/KeyIcons" unique_id=1046493798]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Left" type="TextureRect" parent="Steer/KeyIcons/Bottom" unique_id=978104513]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("2_cxgtu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Down" type="TextureRect" parent="Steer/KeyIcons/Bottom" unique_id=1160401647]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("8_a5mab")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Right" type="TextureRect" parent="Steer/KeyIcons/Bottom" unique_id=909393872]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+texture = ExtResource("6_stfa6")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Steer" unique_id=2016764515]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Steer"
+uppercase = true
+
+[connection signal="MirroredChanged" from="." to="Accelerate/KeyIcons/Bottom/Left" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Accelerate/KeyIcons/Bottom/Right" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Brake/KeyIcons/Bottom/Left" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Brake/KeyIcons/Bottom/Right" method="OnMirroredChanged"]

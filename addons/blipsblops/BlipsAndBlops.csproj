@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The pure half of blipsblops: every addons/blipsblops/*/models/ folder. Plain .NET, no Godot and no game
+    references, so a model that reaches for either fails to compile. InteractiveFiction.Domain and the game reference
+    this assembly; BlipsAndBlops.Tests tests it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*/models/**/*.cs" />
+  </ItemGroup>
+</Project>

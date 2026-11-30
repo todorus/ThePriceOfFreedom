@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://d2231ym3jswej"]
+
+[ext_resource type="Script" uid="uid://cmd6beeg1p51h" path="res://src/menu/nodes/PauseMenuNode.cs" id="1_pause"]
+[ext_resource type="PackedScene" uid="uid://c7optscrnscn" path="res://scenes/options_screen.tscn" id="2_options"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1793720613]
+layer = 100
+script = ExtResource("1_pause")
+
+[node name="Menu" type="Control" parent="." unique_id=1379692644]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Menu" unique_id=1791252208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Menu" unique_id=1695552258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Menu/Center" unique_id=549506219]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Menu/Center/Buttons" unique_id=232014801]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Menu/Center/Buttons" unique_id=468304003]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+focus_neighbor_top = NodePath(".")
+focus_previous = NodePath(".")
+text = "Resume"
+
+[node name="Options" type="Button" parent="Menu/Center/Buttons" unique_id=1353684504]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Options"
+
+[node name="Exit" type="Button" parent="Menu/Center/Buttons" unique_id=1501803549]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath(".")
+text = "Main Menu"
+
+[node name="OptionsScreen" parent="." unique_id=1872986676 instance=ExtResource("2_options")]
+
+[connection signal="MenuOpened" from="." to="Menu/Center/Buttons/Resume" method="grab_focus"]
+[connection signal="MenuVisibilityChanged" from="." to="Menu" method="set_visible"]
+[connection signal="OptionsClosing" from="." to="OptionsScreen" method="Close"]
+[connection signal="OptionsOpened" from="." to="OptionsScreen" method="Open"]
+[connection signal="ReturnedFromOptions" from="." to="Menu/Center/Buttons/Options" method="grab_focus"]
+[connection signal="pressed" from="Menu/Center/Buttons/Resume" to="." method="Resume"]
+[connection signal="pressed" from="Menu/Center/Buttons/Options" to="." method="OpenOptions"]
+[connection signal="pressed" from="Menu/Center/Buttons/Exit" to="." method="ExitToStartMenu"]
+[connection signal="Closed" from="OptionsScreen" to="." method="OnOptionsClosed"]

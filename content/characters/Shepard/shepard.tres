@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://dgd3pd3a123ar"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_xyrd3"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="3_0y0ey"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="4_p2sgp"]
+[ext_resource type="Resource" uid="uid://gcxxbfct14n0" path="res://content/locations/BravoLabs.tres" id="5_35ydj"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="6_o2v3d"]
+[ext_resource type="Texture2D" uid="uid://cgu4fb6vqtasl" path="res://content/characters/Shepard/shepard.png" id="43_vb0rd"]
+[ext_resource type="Resource" uid="uid://1c3cy158xo0s" path="res://content/characters/Shepard/barks/all_in_due_time.tres" id="bark_all_in_due_time"]
+[ext_resource type="Resource" uid="uid://bafr1akfidrmu" path="res://content/characters/Shepard/barks/asked_that_often.tres" id="bark_asked_that_often"]
+[ext_resource type="Resource" uid="uid://buqdt35nkwds8" path="res://content/characters/Shepard/barks/aware_of_the_risks.tres" id="bark_aware_of_the_risks"]
+[ext_resource type="Resource" uid="uid://cx11j5a4wmanb" path="res://content/characters/Shepard/barks/a_birthright.tres" id="bark_a_birthright"]
+[ext_resource type="Resource" uid="uid://0em3p5bw6ev1" path="res://content/characters/Shepard/barks/a_mercy.tres" id="bark_a_mercy"]
+[ext_resource type="Resource" uid="uid://cvf41ypc4sjum" path="res://content/characters/Shepard/barks/a_moment_to_discuss.tres" id="bark_a_moment_to_discuss"]
+[ext_resource type="Resource" uid="uid://c8pyir6bio8f4" path="res://content/characters/Shepard/barks/a_waste.tres" id="bark_a_waste"]
+[ext_resource type="Resource" uid="uid://b1o8vkm7ew4as" path="res://content/characters/Shepard/barks/be_patient.tres" id="bark_be_patient"]
+[ext_resource type="Resource" uid="uid://c1y1n62cbne1n" path="res://content/characters/Shepard/barks/come_inside.tres" id="bark_come_inside"]
+[ext_resource type="Resource" uid="uid://bfd7ss8lo20la" path="res://content/characters/Shepard/barks/do_not_worry.tres" id="bark_do_not_worry"]
+[ext_resource type="Resource" uid="uid://dxa26g80k100u" path="res://content/characters/Shepard/barks/everything.tres" id="bark_everything"]
+[ext_resource type="Resource" uid="uid://csgsf7kvy7rt2" path="res://content/characters/Shepard/barks/experimental_device.tres" id="bark_experimental_device"]
+[ext_resource type="Resource" uid="uid://ccbvpd48ijolk" path="res://content/characters/Shepard/barks/goodbye_now.tres" id="bark_goodbye_now"]
+[ext_resource type="Resource" uid="uid://bt81gjcbbeeaa" path="res://content/characters/Shepard/barks/goodness_me.tres" id="bark_goodness_me"]
+[ext_resource type="Resource" uid="uid://bn5na1ck42hem" path="res://content/characters/Shepard/barks/is_it_truly.tres" id="bark_is_it_truly"]
+[ext_resource type="Resource" uid="uid://c6vsvi8m6jwjb" path="res://content/characters/Shepard/barks/i_remember.tres" id="bark_i_remember"]
+[ext_resource type="Resource" uid="uid://by7ua8xvkuus0" path="res://content/characters/Shepard/barks/i_truly_hope_you_do.tres" id="bark_i_truly_hope_you_do"]
+[ext_resource type="Resource" uid="uid://cyywx0vxpk66d" path="res://content/characters/Shepard/barks/let_us_think.tres" id="bark_let_us_think"]
+[ext_resource type="Resource" uid="uid://rob4ylwal7if" path="res://content/characters/Shepard/barks/my_way.tres" id="bark_my_way"]
+[ext_resource type="Resource" uid="uid://drny3y1ol51dw" path="res://content/characters/Shepard/barks/not_myself.tres" id="bark_not_myself"]
+[ext_resource type="Resource" uid="uid://d2ao7ys0lpeyj" path="res://content/characters/Shepard/barks/no_need_to_yell.tres" id="bark_no_need_to_yell"]
+[ext_resource type="Resource" uid="uid://cd0dlt8dg4b8e" path="res://content/characters/Shepard/barks/no_shame.tres" id="bark_no_shame"]
+[ext_resource type="Resource" uid="uid://71ide67kwm3q" path="res://content/characters/Shepard/barks/precious_money.tres" id="bark_precious_money"]
+[ext_resource type="Resource" uid="uid://drfmkbllfh7g5" path="res://content/characters/Shepard/barks/rather_bold.tres" id="bark_rather_bold"]
+[ext_resource type="Resource" uid="uid://b03g4kwvuy5fp" path="res://content/characters/Shepard/barks/rather_modest.tres" id="bark_rather_modest"]
+[ext_resource type="Resource" uid="uid://bjom3plhf528o" path="res://content/characters/Shepard/barks/redeemable_man.tres" id="bark_redeemable_man"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://bsn4gtpqup177" path="res://content/characters/Shepard/barks/second_chance.tres" id="bark_second_chance"]
+[ext_resource type="Resource" uid="uid://bt7cxco8l2x3o" path="res://content/characters/Shepard/barks/see_reason.tres" id="bark_see_reason"]
+[ext_resource type="Resource" uid="uid://d1e0gt3wtoplu" path="res://content/characters/Shepard/barks/sit_down.tres" id="bark_sit_down"]
+[ext_resource type="Resource" uid="uid://b1w7jk7ws8e8w" path="res://content/characters/Shepard/barks/smart_girl.tres" id="bark_smart_girl"]
+[ext_resource type="Resource" uid="uid://djwywmpm38wbq" path="res://content/characters/Shepard/barks/something_to_drink.tres" id="bark_something_to_drink"]
+[ext_resource type="Resource" uid="uid://3s28qjg15bh2" path="res://content/characters/Shepard/barks/take_this.tres" id="bark_take_this"]
+[ext_resource type="Resource" uid="uid://nd5u0gmn8ark" path="res://content/characters/Shepard/barks/that_is_all.tres" id="bark_that_is_all"]
+[ext_resource type="Resource" uid="uid://bqwky181hpivj" path="res://content/characters/Shepard/barks/trust_me.tres" id="bark_trust_me"]
+[ext_resource type="Resource" uid="uid://kqo18bigyb0s" path="res://content/characters/Shepard/barks/welcome_child.tres" id="bark_welcome_child"]
+[ext_resource type="Resource" uid="uid://c32udmr6focrr" path="res://content/characters/Shepard/barks/what_they_intend.tres" id="bark_what_they_intend"]
+[ext_resource type="Resource" uid="uid://b4hcugmunq2wh" path="res://content/characters/Shepard/barks/where_did_you_get_this.tres" id="bark_where_did_you_get_this"]
+[ext_resource type="Resource" uid="uid://d6b2mgb5q7vj" path="res://content/characters/Shepard/barks/why_ask.tres" id="bark_why_ask"]
+[ext_resource type="Resource" uid="uid://doo1s0qxpk2bc" path="res://content/characters/Shepard/barks/yes_of_course.tres" id="bark_yes_of_course"]
+[ext_resource type="Resource" uid="uid://buoclotih0t3y" path="res://content/characters/Shepard/barks/you_have_questions.tres" id="bark_you_have_questions"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("3_0y0ey")
+Head = ExtResource("43_vb0rd")
+Full = ExtResource("43_vb0rd")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("6_o2v3d")
+Id = "shepard"
+Name = "Shepard"
+Representation = SubResource("Representation_full")
+Order = 3
+StartLocation = ExtResource("5_35ydj")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_no_need_to_yell"), ExtResource("bark_a_moment_to_discuss"), ExtResource("bark_my_way"), ExtResource("bark_sit_down"), ExtResource("bark_come_inside"), ExtResource("bark_smart_girl"), ExtResource("bark_you_have_questions"), ExtResource("bark_experimental_device"), ExtResource("bark_what_they_intend"), ExtResource("bark_second_chance"), ExtResource("bark_a_mercy"), ExtResource("bark_redeemable_man"), ExtResource("bark_see_reason"), ExtResource("bark_trust_me"), ExtResource("bark_is_it_truly"), ExtResource("bark_aware_of_the_risks"), ExtResource("bark_welcome_child"), ExtResource("bark_something_to_drink"), ExtResource("bark_rather_modest"), ExtResource("bark_yes_of_course"), ExtResource("bark_no_shame"), ExtResource("bark_everything"), ExtResource("bark_let_us_think"), ExtResource("bark_a_waste"), ExtResource("bark_take_this"), ExtResource("bark_do_not_worry"), ExtResource("bark_where_did_you_get_this"), ExtResource("bark_i_remember"), ExtResource("bark_i_truly_hope_you_do"), ExtResource("bark_a_birthright"), ExtResource("bark_precious_money"), ExtResource("bark_be_patient"), ExtResource("bark_why_ask"), ExtResource("bark_not_myself"), ExtResource("bark_rather_bold"), ExtResource("bark_asked_that_often"), ExtResource("bark_that_is_all"), ExtResource("bark_all_in_due_time"), ExtResource("bark_goodness_me"), ExtResource("bark_goodbye_now")])

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c8inputinstr"]
+
+[ext_resource type="Script" uid="uid://box0pi7x1xpi6" path="res://src/controls/nodes/InputInstructionsNode.cs" id="1_instructions"]
+[ext_resource type="PackedScene" uid="uid://c8inputkbmse" path="res://scenes/input_instructions/driving_keyboard_mouse.tscn" id="2_keyboard_mouse"]
+[ext_resource type="PackedScene" uid="uid://c8inputpadct" path="res://scenes/input_instructions/driving_controller.tscn" id="3_controller"]
+[ext_resource type="Theme" uid="uid://nfkm7iyj2qff" path="res://content/ui/driving_theme.tres" id="3_e46if"]
+
+[node name="InputInstructions" type="CanvasLayer" unique_id=1743610311]
+script = ExtResource("1_instructions")
+
+[node name="KeyboardMouse" parent="." unique_id=2062283790 instance=ExtResource("2_keyboard_mouse")]
+visible = false
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 512.0
+offset_bottom = 88.0
+theme = ExtResource("3_e46if")
+
+[node name="Controller" parent="." unique_id=803226636 instance=ExtResource("3_controller")]
+visible = false
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 512.0
+offset_bottom = 88.0
+theme = ExtResource("3_e46if")
+
+[connection signal="ControllerVisibilityChanged" from="." to="Controller" method="set_visible"]
+[connection signal="KeyboardMouseVisibilityChanged" from="." to="KeyboardMouse" method="set_visible"]
+[connection signal="MirroredChanged" from="." to="KeyboardMouse" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Controller" method="OnMirroredChanged"]

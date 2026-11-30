@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c8musicauto01"]
+
+[ext_resource type="Script" uid="uid://ccusqo0huqefh" path="res://src/music/nodes/MusicNode.cs" id="1_node"]
+
+[node name="Music" type="Node"]
+process_mode = 3
+script = ExtResource("1_node")

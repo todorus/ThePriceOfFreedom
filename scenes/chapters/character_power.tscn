@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bcharpower01"]
+
+[ext_resource type="Script" uid="uid://cwws0u5o2mqwu" path="res://src/chapters/nodes/CharacterPowerEntryNode.cs" id="1_entry"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
+bg_color = Color(0.15, 0.15, 0.17, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fill"]
+resource_name = "fill"
+length = 2.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:Progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8, 2.4),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_entry"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"fill": SubResource("Animation_fill")
+}
+
+[node name="CharacterPower" type="VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+mouse_filter = 2
+theme_override_constants/separation = 16
+script = ExtResource("1_entry")
+
+[node name="Image" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+step = 0.001
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_entry")
+}
+
+[connection signal="ImageChanged" from="." to="Image" method="set_texture"]
+[connection signal="ValueChanged" from="." to="Bar" method="set_value"]
+[connection signal="Shown" from="." to="AnimationPlayer" method="play" binds= ["fill"]]

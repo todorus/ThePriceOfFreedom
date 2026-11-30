@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://c8gantrycolm"]
+
+[ext_resource type="Script" uid="uid://cteh4yh4q13ov" path="res://src/driving/nodes/GantryFrameNode.cs" id="1_frame"]
+[ext_resource type="Script" uid="uid://cwl18crr24jmj" path="res://src/driving/nodes/GantryMultiMeshNode.cs" id="2_multimesh"]
+[ext_resource type="Script" uid="uid://5nb5we3tspro" path="res://src/driving/nodes/GantrySolidNode.cs" id="3_solid"]
+[ext_resource type="ArrayMesh" path="res://content/driving/gantry/column_truss.tres" id="4_truss"]
+[ext_resource type="ConvexPolygonShape3D" path="res://content/driving/gantry/base_wedge.tres" id="5_wedge"]
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.46, 0.46, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="BaseMesh"]
+top_radius = 1.2
+bottom_radius = 1.2
+height = 1.4
+radial_segments = 32
+
+[sub_resource type="MultiMesh" id="BaseMultiMesh"]
+transform_format = 1
+instance_count = 1
+mesh = SubResource("BaseMesh")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[sub_resource type="CylinderShape3D" id="BaseShape"]
+height = 1.4
+radius = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.58, 0.6, 0.66, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="MultiMesh" id="TrussMultiMesh"]
+transform_format = 1
+instance_count = 1
+mesh = ExtResource("4_truss")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[node name="Column" type="Node3D"]
+script = ExtResource("1_frame")
+
+[node name="Base" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+material_override = SubResource("Concrete")
+multimesh = SubResource("BaseMultiMesh")
+script = ExtResource("2_multimesh")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+script = ExtResource("3_solid")
+Shape = SubResource("BaseShape")
+
+[node name="Wedge" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+script = ExtResource("3_solid")
+Shape = ExtResource("5_wedge")
+
+[node name="Truss" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 4.5, 0)
+material_override = SubResource("Steel")
+multimesh = SubResource("TrussMultiMesh")
+script = ExtResource("2_multimesh")
+
+[connection signal="Placed" from="." to="Base" method="OnPlaced"]
+[connection signal="Placed" from="." to="Solid" method="OnPlaced"]
+[connection signal="Placed" from="." to="Wedge" method="OnPlaced"]
+[connection signal="Placed" from="." to="Truss" method="OnPlaced"]

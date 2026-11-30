@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://duvy0oib3s6m1"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_o5iq2"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="3_lbsn7"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="4_tcohb"]
+[ext_resource type="Resource" uid="uid://ueokjgpc215b" path="res://content/locations/KinashiTower.tres" id="5_4od3l"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="6_7enca"]
+[ext_resource type="Texture2D" uid="uid://boapfb1ioc2gc" path="res://content/characters/Heiress/placeholder/Neutral 1.png" id="22_n8gia"]
+[ext_resource type="Texture2D" uid="uid://hiunsot68bka" path="res://content/characters/Heiress/heiress.png" id="22_q20ev"]
+[ext_resource type="Resource" uid="uid://dwen5pns13h4q" path="res://content/characters/Heiress/barks/absolutely_not.tres" id="bark_absolutely_not"]
+[ext_resource type="Resource" uid="uid://c2p65hrco35fk" path="res://content/characters/Heiress/barks/all_his_fault.tres" id="bark_all_his_fault"]
+[ext_resource type="Resource" uid="uid://pym7vtwoyw3p" path="res://content/characters/Heiress/barks/destroy_it.tres" id="bark_destroy_it"]
+[ext_resource type="Resource" uid="uid://dgl6twqktjlbf" path="res://content/characters/Heiress/barks/did_you_read_it.tres" id="bark_did_you_read_it"]
+[ext_resource type="Resource" uid="uid://cs7e04dv2vj3y" path="res://content/characters/Heiress/barks/dont_be_rude.tres" id="bark_dont_be_rude"]
+[ext_resource type="Resource" uid="uid://btm23dffubtdc" path="res://content/characters/Heiress/barks/dont_peek.tres" id="bark_dont_peek"]
+[ext_resource type="Resource" uid="uid://18om4arb533u" path="res://content/characters/Heiress/barks/dont_worry.tres" id="bark_dont_worry"]
+[ext_resource type="Resource" uid="uid://bo56bmh6iqq7u" path="res://content/characters/Heiress/barks/even_you_know.tres" id="bark_even_you_know"]
+[ext_resource type="Resource" uid="uid://c4036pvolahlb" path="res://content/characters/Heiress/barks/father_alarmed.tres" id="bark_father_alarmed"]
+[ext_resource type="Resource" uid="uid://r0rtbitkte6d" path="res://content/characters/Heiress/barks/father_call.tres" id="bark_father_call"]
+[ext_resource type="Resource" uid="uid://c23fip2d6ocuh" path="res://content/characters/Heiress/barks/father_isnt_better.tres" id="bark_father_isnt_better"]
+[ext_resource type="Resource" uid="uid://6vff28pfespb" path="res://content/characters/Heiress/barks/father_says.tres" id="bark_father_says"]
+[ext_resource type="Resource" uid="uid://cngdlnxwaf2oe" path="res://content/characters/Heiress/barks/feeble.tres" id="bark_feeble"]
+[ext_resource type="Resource" uid="uid://c80uogmp0tw3b" path="res://content/characters/Heiress/barks/goodbye.tres" id="bark_goodbye"]
+[ext_resource type="Resource" uid="uid://dut117k338yjj" path="res://content/characters/Heiress/barks/good_riddance.tres" id="bark_good_riddance"]
+[ext_resource type="Resource" uid="uid://dew5c848c4ack" path="res://content/characters/Heiress/barks/hmph.tres" id="bark_hmph"]
+[ext_resource type="Resource" uid="uid://cilu1it4qhnxu" path="res://content/characters/Heiress/barks/how_dare_you.tres" id="bark_how_dare_you"]
+[ext_resource type="Resource" uid="uid://xi1663ux8s4a" path="res://content/characters/Heiress/barks/huh.tres" id="bark_huh"]
+[ext_resource type="Resource" uid="uid://b7qie3i2ap085" path="res://content/characters/Heiress/barks/it_was_perfect.tres" id="bark_it_was_perfect"]
+[ext_resource type="Resource" uid="uid://cv7ww4tmf0wyd" path="res://content/characters/Heiress/barks/i_dont_know.tres" id="bark_i_dont_know"]
+[ext_resource type="Resource" uid="uid://drcbtkeqvso74" path="res://content/characters/Heiress/barks/i_need_you.tres" id="bark_i_need_you"]
+[ext_resource type="Resource" uid="uid://cmvgnaoxu7356" path="res://content/characters/Heiress/barks/keep_you_around.tres" id="bark_keep_you_around"]
+[ext_resource type="Resource" uid="uid://hkwy22qbqnms" path="res://content/characters/Heiress/barks/my_name_is_suzy.tres" id="bark_my_name_is_suzy"]
+[ext_resource type="Resource" uid="uid://bflj7h0c7u4j0" path="res://content/characters/Heiress/barks/my_uncles.tres" id="bark_my_uncles"]
+[ext_resource type="Resource" uid="uid://c1mcdjplcpl8" path="res://content/characters/Heiress/barks/oh_its_you.tres" id="bark_oh_its_you"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://bqoqsehd57vv3" path="res://content/characters/Heiress/barks/see.tres" id="bark_see"]
+[ext_resource type="Resource" uid="uid://bumip63b174uk" path="res://content/characters/Heiress/barks/shoo.tres" id="bark_shoo"]
+[ext_resource type="Resource" uid="uid://dx4dkj0flyelq" path="res://content/characters/Heiress/barks/so_youre_the_courier.tres" id="bark_so_youre_the_courier"]
+[ext_resource type="Resource" uid="uid://jjxo4l0atwij" path="res://content/characters/Heiress/barks/stay_behaved.tres" id="bark_stay_behaved"]
+[ext_resource type="Resource" uid="uid://htas6t8ewut2" path="res://content/characters/Heiress/barks/stay_quiet.tres" id="bark_stay_quiet"]
+[ext_resource type="Resource" uid="uid://ftrhh2044y2e" path="res://content/characters/Heiress/barks/take_this.tres" id="bark_take_this"]
+[ext_resource type="Resource" uid="uid://ds8naea5assyi" path="res://content/characters/Heiress/barks/tell_me.tres" id="bark_tell_me"]
+[ext_resource type="Resource" uid="uid://bhle8p2suqrmu" path="res://content/characters/Heiress/barks/thanks_i_guess.tres" id="bark_thanks_i_guess"]
+[ext_resource type="Resource" uid="uid://cvo36vdl5hk0g" path="res://content/characters/Heiress/barks/there_you_are.tres" id="bark_there_you_are"]
+[ext_resource type="Resource" uid="uid://c7w8v11530gfx" path="res://content/characters/Heiress/barks/they_dont_like_me.tres" id="bark_they_dont_like_me"]
+[ext_resource type="Resource" uid="uid://ojgqf4flu0jm" path="res://content/characters/Heiress/barks/ungrateful_city.tres" id="bark_ungrateful_city"]
+[ext_resource type="Resource" uid="uid://dckt4n0s6xwo8" path="res://content/characters/Heiress/barks/well_i_guess.tres" id="bark_well_i_guess"]
+[ext_resource type="Resource" uid="uid://co3ljnp24bfgh" path="res://content/characters/Heiress/barks/whos_linda.tres" id="bark_whos_linda"]
+[ext_resource type="Resource" uid="uid://diyucnjyyqqxm" path="res://content/characters/Heiress/barks/yes_he_is.tres" id="bark_yes_he_is"]
+[ext_resource type="Resource" uid="uid://dy1py2k0reuv3" path="res://content/characters/Heiress/barks/youll_do.tres" id="bark_youll_do"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("3_lbsn7")
+Head = ExtResource("22_n8gia")
+Full = ExtResource("22_q20ev")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("6_7enca")
+Id = "heiress"
+Name = "Heiress"
+Representation = SubResource("Representation_full")
+Order = 4
+StartLocation = ExtResource("5_4od3l")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_it_was_perfect"), ExtResource("bark_stay_behaved"), ExtResource("bark_feeble"), ExtResource("bark_how_dare_you"), ExtResource("bark_father_call"), ExtResource("bark_see"), ExtResource("bark_absolutely_not"), ExtResource("bark_so_youre_the_courier"), ExtResource("bark_youll_do"), ExtResource("bark_take_this"), ExtResource("bark_father_says"), ExtResource("bark_yes_he_is"), ExtResource("bark_dont_peek"), ExtResource("bark_shoo"), ExtResource("bark_huh"), ExtResource("bark_i_dont_know"), ExtResource("bark_there_you_are"), ExtResource("bark_even_you_know"), ExtResource("bark_good_riddance"), ExtResource("bark_whos_linda"), ExtResource("bark_well_i_guess"), ExtResource("bark_dont_worry"), ExtResource("bark_keep_you_around"), ExtResource("bark_tell_me"), ExtResource("bark_destroy_it"), ExtResource("bark_all_his_fault"), ExtResource("bark_oh_its_you"), ExtResource("bark_i_need_you"), ExtResource("bark_dont_be_rude"), ExtResource("bark_my_uncles"), ExtResource("bark_did_you_read_it"), ExtResource("bark_ungrateful_city"), ExtResource("bark_stay_quiet"), ExtResource("bark_thanks_i_guess"), ExtResource("bark_my_name_is_suzy"), ExtResource("bark_goodbye"), ExtResource("bark_father_isnt_better"), ExtResource("bark_hmph"), ExtResource("bark_father_alarmed"), ExtResource("bark_they_dont_like_me")])

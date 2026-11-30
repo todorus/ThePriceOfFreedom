@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c8inputpadct"]
+
+[ext_resource type="Texture2D" uid="uid://d2hqr6cp1vxm2" path="res://content/input/steamdeck_stick_l_right.svg" id="1_41y72"]
+[ext_resource type="Texture2D" uid="uid://bubmtjl5j8ljy" path="res://content/input/steamdeck_stick_l_left.svg" id="1_kyhme"]
+[ext_resource type="Texture2D" uid="uid://ceyxxqeewogpe" path="res://content/input/steamdeck_stick_l_vertical.svg" id="3_ra80x"]
+[ext_resource type="Script" uid="uid://d125j3at1m0x" path="res://src/controls/nodes/InputInstructionNode.cs" id="4_instruction"]
+[ext_resource type="Script" uid="uid://dcv0v2id8p3rj" path="res://addons/blipsblops/util/MirroredTextureNode.cs" id="5_mirror"]
+
+[node name="Controller" type="VBoxContainer" unique_id=1563237664]
+offset_right = 480.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("4_instruction")
+
+[node name="Accelerate" type="HBoxContainer" parent="." unique_id=302327044]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Icon" type="TextureRect" parent="Accelerate" unique_id=1021351698]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+texture = ExtResource("1_41y72")
+expand_mode = 3
+script = ExtResource("5_mirror")
+MirroredTexture = ExtResource("1_kyhme")
+
+[node name="Label" type="Label" parent="Accelerate" unique_id=229237620]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Accelerate"
+uppercase = true
+
+[node name="Brake" type="HBoxContainer" parent="." unique_id=1758522761]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Icon" type="TextureRect" parent="Brake" unique_id=2073357654]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+texture = ExtResource("1_kyhme")
+expand_mode = 3
+script = ExtResource("5_mirror")
+MirroredTexture = ExtResource("1_41y72")
+
+[node name="Label" type="Label" parent="Brake" unique_id=770519406]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Brake"
+uppercase = true
+
+[node name="Steer" type="HBoxContainer" parent="." unique_id=1520281467]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Icon" type="TextureRect" parent="Steer" unique_id=1460521528]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+texture = ExtResource("3_ra80x")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="Steer" unique_id=728625232]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "Steer"
+uppercase = true
+
+[connection signal="MirroredChanged" from="." to="Accelerate/Icon" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Brake/Icon" method="OnMirroredChanged"]

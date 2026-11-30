@@ -1,0 +1,232 @@
+[gd_scene format=3 uid="uid://c8drivingscn"]
+
+[ext_resource type="Script" uid="uid://347rj6lhtsgi" path="res://src/driving/nodes/DrivingNode.cs" id="1_driving"]
+[ext_resource type="Resource" uid="uid://dljk6xe3gaye1" path="res://content/driving/driving.tres" id="2_settings"]
+[ext_resource type="Script" uid="uid://bvia6nym0uv2h" path="res://src/driving/nodes/HighwayNode.cs" id="3_highway"]
+[ext_resource type="Script" uid="uid://btlifaj275qeg" path="res://src/driving/nodes/TrafficNode.cs" id="5_traffic"]
+[ext_resource type="Script" uid="uid://cxy1swxspl4bk" path="res://src/driving/nodes/DrivingCameraNode.cs" id="6_camera"]
+[ext_resource type="PackedScene" uid="uid://dj2yp7r7n41m6" path="res://scenes/driving/bike.tscn" id="10_34kpo"]
+[ext_resource type="Script" uid="uid://cql7jnfswhr3u" path="res://src/driving/nodes/CarSpawnerNode.cs" id="10_spawner"]
+[ext_resource type="PackedScene" uid="uid://cbib32i26ly2s" path="res://scenes/driving/traffic_car.tscn" id="11_car"]
+[ext_resource type="PackedScene" uid="uid://cy326lqr2m0nl" path="res://scenes/driving/traffic_car2.tscn" id="11_car2"]
+[ext_resource type="Script" uid="uid://c7vskif1oucnk" path="res://src/driving/authoring/CarTypeResource.cs" id="11_car_type"]
+[ext_resource type="Resource" path="res://content/driving/traffic.tres" id="12_traffic_settings"]
+[ext_resource type="PackedScene" uid="uid://c8speedometr" path="res://scenes/driving/speedometer.tscn" id="13_speedometer"]
+[ext_resource type="PackedScene" uid="uid://c8motionblur" path="res://scenes/driving/motion_blur.tscn" id="14_motion_blur"]
+[ext_resource type="PackedScene" uid="uid://dasfn415j7k7x" path="res://scenes/skyline.tscn" id="15_skyline"]
+[ext_resource type="PackedScene" uid="uid://xi4f0fu2gwvj" path="res://scenes/driving/traffic_car3.tscn" id="16_pfipp"]
+[ext_resource type="PackedScene" uid="uid://bw6yjucs17trf" path="res://scenes/driving/under_fog.tscn" id="16_under_fog"]
+[ext_resource type="PackedScene" uid="uid://c8remaindist" path="res://scenes/driving/remaining_distance.tscn" id="17_remaining"]
+[ext_resource type="PackedScene" uid="uid://c8arrivalscn" path="res://scenes/arrival.tscn" id="18_arrival"]
+[ext_resource type="PackedScene" uid="uid://c8enginesnd" path="res://scenes/driving/engine_sound.tscn" id="19_engine_sound"]
+[ext_resource type="Script" uid="uid://ymk1bd1m7rk0" path="res://src/driving/nodes/SkidNode.cs" id="20_skid"]
+[ext_resource type="Script" uid="uid://dfwxqca0bs71n" path="res://src/driving/nodes/GantriesNode.cs" id="22_gantries"]
+[ext_resource type="Resource" path="res://content/driving/gantries.tres" id="23_gantry_settings"]
+[ext_resource type="PackedScene" uid="uid://c8gantryfull" path="res://scenes/gantry/gantry.tscn" id="24_gantry"]
+[ext_resource type="PackedScene" uid="uid://c8signexitpl" path="res://scenes/gantry/signs/sign_exit.tscn" id="25_sign_exit"]
+[ext_resource type="PackedScene" uid="uid://c8signcitypl" path="res://scenes/gantry/signs/sign_city.tscn" id="26_sign_city"]
+[ext_resource type="PackedScene" uid="uid://c8signadvert" path="res://scenes/gantry/signs/sign_ad.tscn" id="27_sign_ad"]
+[ext_resource type="PackedScene" uid="uid://c8inputinstr" path="res://scenes/driving/driving_input_instructions.tscn" id="29_input_instructions"]
+[ext_resource type="PackedScene" uid="uid://c8driveclock" path="res://scenes/drive_clock.tscn" id="30_drive_clock"]
+[ext_resource type="Script" uid="uid://dfqdm8b83x6e7" path="res://src/missions/nodes/MissionOutcomeNode.cs" id="31_mission_outcome"]
+[ext_resource type="PackedScene" uid="uid://c8navigation" path="res://scenes/driving/navigation.tscn" id="32_navigation"]
+[ext_resource type="Script" uid="uid://bl3cbm18n2kig" path="res://src/driving/nodes/DriveSkipNode.cs" id="33_drive_skip"]
+[ext_resource type="PackedScene" uid="uid://c8driveresult" path="res://scenes/drive_result.tscn" id="34_drive_result"]
+[ext_resource type="AudioStream" uid="uid://dwh2ls7scigx8" path="res://content/music/driving/BGM02_Driving Theme v01.ogg" id="35_driving_music"]
+[ext_resource type="Script" uid="uid://d3exdjhiojysa" path="res://src/music/nodes/MusicCueNode.cs" id="90_music_cue"]
+[ext_resource type="PackedScene" uid="uid://d2231ym3jswej" path="res://scenes/pause_menu.tscn" id="99_pause_menu"]
+
+[sub_resource type="Resource" id="CarType_traffic_car"]
+script = ExtResource("11_car_type")
+Scene = ExtResource("11_car")
+Weight = 0.7
+
+[sub_resource type="Resource" id="CarType_traffic_car2"]
+script = ExtResource("11_car_type")
+Scene = ExtResource("11_car2")
+
+[sub_resource type="Resource" id="Resource_heqqg"]
+script = ExtResource("11_car_type")
+Scene = ExtResource("16_pfipp")
+Weight = 0.7
+metadata/_custom_type_script = "uid://c7vskif1oucnk"
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.01, 0.01, 0.035, 1)
+sky_horizon_color = Color(0.07, 0.04, 0.11, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.02, 1)
+ground_horizon_color = Color(0.07, 0.04, 0.11, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_driving"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.38, 0.6, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.6
+glow_levels/5 = 0.3
+glow_intensity = 1.4
+fog_enabled = true
+fog_light_color = Color(0.07, 0.03, 0.09, 1)
+fog_density = 0.003
+fog_sky_affect = 0.6
+fog_height = -30.0
+fog_height_density = 0.008
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.002
+volumetric_fog_albedo = Color(0.5, 0.5, 0.7, 1)
+volumetric_fog_length = 240.0
+volumetric_fog_detail_spread = 1.2
+
+[node name="Driving" type="Node3D" unique_id=1714918636]
+script = ExtResource("1_driving")
+Settings = ExtResource("2_settings")
+
+[node name="DrivingMusic" type="Node" parent="."]
+script = ExtResource("90_music_cue")
+Id = "driving"
+Stream = ExtResource("35_driving_music")
+PausesWithGame = true
+
+[node name="Highway" type="Node3D" parent="." unique_id=315425109]
+script = ExtResource("3_highway")
+RoadColor = Color(0.11500419, 0.16688055, 0.2625171, 1)
+
+[node name="Gantries" type="Node3D" parent="." unique_id=1288310457]
+script = ExtResource("22_gantries")
+Settings = ExtResource("23_gantry_settings")
+GantryScene = ExtResource("24_gantry")
+Signs = Array[PackedScene]([ExtResource("25_sign_exit"), ExtResource("26_sign_city"), ExtResource("27_sign_ad")])
+
+[node name="Bike" parent="." unique_id=934659295 instance=ExtResource("10_34kpo")]
+
+[node name="Traffic" type="Node3D" parent="." unique_id=2004887792]
+script = ExtResource("5_traffic")
+
+[node name="CarSpawner" type="Node3D" parent="." unique_id=39080973]
+script = ExtResource("10_spawner")
+CarTypes = Array[ExtResource("11_car_type")]([SubResource("CarType_traffic_car"), SubResource("CarType_traffic_car2"), SubResource("Resource_heqqg")])
+Settings = ExtResource("12_traffic_settings")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=139685576]
+current = true
+script = ExtResource("6_camera")
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=992432065]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 30, 0)
+light_color = Color(0.5416871, 0.65507436, 0.9999992, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="CarLight" type="DirectionalLight3D" parent="." unique_id=1184460217]
+transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.55667, 0, 30, 0)
+visible = false
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+light_cull_mask = 2
+sky_mode = 1
+
+[node name="UnderLight" type="DirectionalLight3D" parent="." unique_id=1526031877]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, -40, 0)
+light_color = Color(0.9, 0.5, 0.75, 1)
+light_energy = 0.3
+light_volumetric_fog_energy = 0.0
+light_cull_mask = 8
+sky_mode = 1
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=259345876]
+environment = SubResource("Environment_driving")
+
+[node name="Speedometer" parent="." unique_id=1433156794 instance=ExtResource("13_speedometer")]
+
+[node name="MotionBlur" parent="." unique_id=896402693 instance=ExtResource("14_motion_blur")]
+
+[node name="Skyline" parent="." unique_id=2065699000 instance=ExtResource("15_skyline")]
+
+[node name="UnderFog" parent="." unique_id=2108439299 instance=ExtResource("16_under_fog")]
+
+[node name="RemainingDistance" parent="." unique_id=1873402215 instance=ExtResource("17_remaining")]
+visible = false
+
+[node name="Navigation" parent="." unique_id=1690427315 instance=ExtResource("32_navigation")]
+
+[node name="DriveClock" parent="." unique_id=1547620983 instance=ExtResource("30_drive_clock")]
+
+[node name="MissionOutcome" type="Node" parent="." unique_id=826153947]
+script = ExtResource("31_mission_outcome")
+
+[node name="Arrival" parent="." unique_id=640219387 instance=ExtResource("18_arrival")]
+
+[node name="DriveResult" parent="." unique_id=1730452961 instance=ExtResource("34_drive_result")]
+
+[node name="EngineSound" parent="." unique_id=392030219 instance=ExtResource("19_engine_sound")]
+GearCount = 3
+
+[node name="Skid" type="Node" parent="." unique_id=884213650]
+script = ExtResource("20_skid")
+
+[node name="InputInstructions" parent="." unique_id=1482736519 instance=ExtResource("29_input_instructions")]
+
+[node name="DriveSkip" type="Node" parent="." unique_id=513669069]
+script = ExtResource("33_drive_skip")
+
+[node name="PauseMenu" parent="." unique_id=565932714 instance=ExtResource("99_pause_menu")]
+
+[connection signal="MirroredChanged" from="." to="Speedometer" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="InputInstructions" method="OnMirroredChanged"]
+[connection signal="Prepared" from="." to="Highway" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Gantries" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Bike" method="OnPrepared"]
+[connection signal="Prepared" from="." to="CarSpawner" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Camera" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Skyline" method="OnPrepared"]
+[connection signal="Prepared" from="." to="RemainingDistance" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Navigation" method="OnPrepared"]
+[connection signal="Prepared" from="." to="DriveClock" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Arrival" method="OnPrepared"]
+[connection signal="Prepared" from="." to="DriveResult" method="OnPrepared"]
+[connection signal="Prepared" from="." to="DriveSkip" method="OnPrepared"]
+[connection signal="RouteChanged" from="." to="Highway" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Gantries" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Bike" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="CarSpawner" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Camera" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Skyline" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="RemainingDistance" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Navigation" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="DriveClock" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="Arrival" method="OnRouteChanged"]
+[connection signal="RouteChanged" from="." to="DriveSkip" method="OnRouteChanged"]
+[connection signal="Moved" from="Bike" to="." method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="Traffic" method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="Camera" method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="RemainingDistance" method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="Navigation" method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="DriveClock" method="OnBikeMoved"]
+[connection signal="Moved" from="Bike" to="DriveSkip" method="OnBikeMoved"]
+[connection signal="SpeedChanged" from="Bike" to="Speedometer" method="OnBikeSpeedChanged"]
+[connection signal="SpeedChanged" from="Bike" to="MotionBlur" method="OnBikeSpeedChanged"]
+[connection signal="SpeedChanged" from="Bike" to="EngineSound" method="OnBikeSpeedChanged"]
+[connection signal="SpeedChanged" from="Bike" to="Skid" method="OnBikeSpeedChanged"]
+[connection signal="ThrottleChanged" from="Bike" to="EngineSound" method="OnBikeThrottleChanged"]
+[connection signal="ThrottleChanged" from="Bike" to="Skid" method="OnBikeThrottleChanged"]
+[connection signal="TrafficFrame" from="Traffic" to="CarSpawner" method="OnTrafficFrame"]
+[connection signal="TrafficConfigured" from="CarSpawner" to="Traffic" method="OnConfigured"]
+[connection signal="Framed" from="Camera" to="MotionBlur" method="OnCameraFramed"]
+[connection signal="Framed" from="Camera" to="UnderFog" method="OnCameraFramed"]
+[connection signal="Completed" from="DriveClock" to="Arrival" method="OnCompleted"]
+[connection signal="Completed" from="DriveClock" to="DriveResult" method="OnCompleted"]
+[connection signal="Failed" from="DriveClock" to="Arrival" method="OnFailed"]
+[connection signal="Failed" from="DriveClock" to="DriveResult" method="OnFailed"]
+[connection signal="SkidChanged" from="Skid" to="Bike/Smoke" method="OnSkidChanged"]
+[connection signal="SkidChanged" from="Skid" to="EngineSound" method="OnSkidChanged"]
+[connection signal="Arrived" from="DriveSkip" to="DriveClock" method="OnBikeMoved"]

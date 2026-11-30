@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://f6yg5qxlplma" path="res://src/buildings/nodes/CustomBuildingNode.cs" id="1_node"]
+[ext_resource type="Shader" uid="uid://b3lb4vtjpqpx6" path="res://src/buildings/nodes/hologram_mesh.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hologram"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("2_shader")
+shader_parameter/fill_color = Color(0.1, 0.8, 1, 0.12)
+shader_parameter/outline_color = Color(0.3, 0.95, 1, 0.6)
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[node name="CustomBuilding" type="Node3D"]
+editor_description = "Static holographic building. Connect FootprintChanged to Buildings.OnCustomBuildingChanged and RenderChanged to the shared CustomBuildingOutlines.OnRenderChanged."
+script = ExtResource("1_node")
+Material = SubResource("ShaderMaterial_hologram")

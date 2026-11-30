@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The art pipeline's models/. The plugin is one Godot project, so GodotSharp comes along, but the models
+    never call into the engine.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="../../addons/blipsblops_art_pipeline/BlipsAndBlops.ArtPipeline.csproj" />
+  </ItemGroup>
+</Project>

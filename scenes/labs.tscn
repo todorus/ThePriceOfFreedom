@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bbfv6b264gjkx"]
+
+[ext_resource type="PackedScene" path="res://scenes/custom_building.tscn" id="1_o5sdq"]
+[ext_resource type="PackedScene" uid="uid://bt3d3mqxaodlv" path="res://content/locations/labs.fbx" id="2_o5sdq"]
+[ext_resource type="Shader" uid="uid://b3lb4vtjpqpx6" path="res://src/buildings/nodes/hologram_mesh.gdshader" id="3_ria6k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o5sdq"]
+resource_local_to_scene = true
+render_priority = -5
+shader = ExtResource("3_ria6k")
+shader_parameter/fill_color = Color(0.5852844, 0.15937266, 0.37577474, 0.7019608)
+shader_parameter/outline_color = Color(0.91525614, 0.4585644, 0.66364735, 1)
+shader_parameter/highlight_fill_color = Color(1, 0.15, 0.75, 0.12)
+shader_parameter/highlight_outline_color = Color(1, 0.15, 0.75, 0.6)
+shader_parameter/highlight_amount = 0.0
+shader_parameter/outline_width = 1.95200009272
+shader_parameter/outline_energy = 1.2170000578075
+
+[node name="Tower" unique_id=599503709 instance=ExtResource("1_o5sdq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2595215, 0, -0.6533203)
+Model = ExtResource("2_o5sdq")
+Material = SubResource("ShaderMaterial_o5sdq")

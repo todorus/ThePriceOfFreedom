@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ShotResource" format=3]
+
+[ext_resource type="Script" path="res://src/trailer/authoring/ShotResource.cs" id="1_shot"]
+[ext_resource type="Script" path="res://src/trailer/authoring/ShotCarResource.cs" id="2_car"]
+[ext_resource type="Resource" uid="uid://dljk6xe3gaye1" path="res://content/driving/driving.tres" id="3_driving"]
+
+[sub_resource type="Curve" id="Curve_bend"]
+_limits = [-60.0, 60.0, 0.0, 1.0]
+_data = [Vector2(0, -12), 0.0, 30.0, 0, 1, Vector2(1, 18), 30.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_weave"]
+_limits = [-8.0, 8.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.45, -0.3), 0.0, 0.0, 0, 0, Vector2(1, 2.8), 9.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_beside"]
+script = ExtResource("2_car")
+Lane = 3
+Along = 2.5
+PaletteIndex = 1
+
+[sub_resource type="Resource" id="Resource_ahead"]
+script = ExtResource("2_car")
+Lane = 2
+Along = 16.0
+Nudge = -0.3
+CarType = 1
+PaletteIndex = 0
+
+[sub_resource type="Resource" id="Resource_passed"]
+script = ExtResource("2_car")
+Lane = 0
+Along = -9.0
+Yaw = 3.0
+PaletteIndex = 2
+
+[resource]
+script = ExtResource("1_shot")
+Driving = ExtResource("3_driving")
+Bend = SubResource("Curve_bend")
+Lane = 1
+Weave = SubResource("Curve_weave")
+TurnScale = 1.6
+Cars = Array[ExtResource("2_car")]([SubResource("Resource_beside"), SubResource("Resource_ahead"), SubResource("Resource_passed")])

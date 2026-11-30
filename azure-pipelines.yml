@@ -1,0 +1,187 @@
+# The Price of Freedom build pipeline: verify, export every platform in parallel, smoke test each published zip on its
+# own platform, then release the builds to itch.io and Google Drive in parallel. A run on any branch but main
+# (started by hand) stops before the release. Setup (secrets, secure file, sharing) is in docs/build-pipeline.md.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+parameters:
+  # One entry per platform. The Build stage exports each in parallel (a matrix job), the SmokeTest stage starts
+  # each published zip on its own agent image, and the Upload stage pushes each zip to its itch.io channel and to
+  # Google Drive. To add a platform, add an entry here and an
+  # export preset of the same name in Godot (see docs/build-pipeline.md).
+  - name: platforms
+    type: object
+    default:
+      linux:
+        imageName: ubuntu-latest
+        preset: Linux
+        artifactName: the-price-of-freedom-linux
+        exportFile: ThePriceOfFreedom.x86_64
+        itchChannel: linux
+      windows:
+        imageName: windows-latest
+        preset: Windows Desktop
+        artifactName: the-price-of-freedom-win
+        exportFile: ThePriceOfFreedom.exe
+        itchChannel: windows
+
+variables:
+  # Must match the Godot.NET.Sdk version in InteractiveFiction.csproj.
+  godotVersion: 4.7.2
+
+stages:
+  - stage: Verify
+    displayName: Verify
+    jobs:
+      - job: Verify
+        displayName: Tests and Godot verifications
+        timeoutInMinutes: 90
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+            lfs: true
+
+          # The projects target .NET 8; `dotnet test --solution` (Microsoft.Testing.Platform) needs the .NET 10 SDK.
+          - task: UseDotNet@2
+            displayName: Install .NET 8 SDK
+            inputs:
+              packageType: sdk
+              version: 8.x
+          - task: UseDotNet@2
+            displayName: Install .NET 10 SDK
+            inputs:
+              packageType: sdk
+              version: 10.x
+
+          - pwsh: dotnet test --solution InteractiveFiction.sln
+            displayName: dotnet test
+
+          - template: .azure-pipelines/templates/install-godot.yml
+
+          - pwsh: dotnet build InteractiveFiction.csproj -m:1 -p:RunGodotVerification=true
+            displayName: Build with the Godot verifications
+
+          - pwsh: |
+              & $env:GODOT --headless --path . --import
+              if ($LASTEXITCODE -ne 0) { throw "Godot import failed (exit code $LASTEXITCODE)." }
+            displayName: Import project
+
+          - pwsh: '& ./.azure-pipelines/scripts/run-godot-verifications.ps1'
+            displayName: Godot verifications
+
+  - stage: Build
+    displayName: Build
+    dependsOn: Verify
+    jobs:
+      - template: .azure-pipelines/templates/godot-export-job.yml
+        parameters:
+          platforms: ${{ parameters.platforms }}
+
+  - stage: SmokeTest
+    displayName: Smoke test
+    dependsOn: Build
+    jobs:
+      - template: .azure-pipelines/templates/smoke-test-job.yml
+        parameters:
+          platforms: ${{ parameters.platforms }}
+
+  - stage: Upload
+    displayName: Upload
+    dependsOn: SmokeTest
+    # Only builds of main are released. A run of another branch, started by hand, builds and smoke tests the
+    # zips (they stay downloadable as pipeline artifacts) and skips this stage.
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    # Shared credentials come from Library; destinations are pipeline variables.
+    variables:
+      - group: Jam-Release-Auth
+    jobs:
+      - job: Itch
+        displayName: itch.io
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: none
+          - ${{ each platform in parameters.platforms }}:
+              - download: current
+                artifact: ${{ platform.value.artifactName }}
+                displayName: Download ${{ platform.value.artifactName }}
+
+          - pwsh: |
+              $dir = Join-Path $env:AGENT_TEMPDIRECTORY 'butler'
+              New-Item -ItemType Directory -Force -Path $dir | Out-Null
+              $ProgressPreference = 'SilentlyContinue'
+              Invoke-WebRequest -Uri 'https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default' -OutFile "$dir/butler.zip" -MaximumRetryCount 4 -RetryIntervalSec 15
+              Expand-Archive -Path "$dir/butler.zip" -DestinationPath $dir -Force
+              chmod +x "$dir/butler"
+              & "$dir/butler" -V
+              Write-Host "##vso[task.setvariable variable=BUTLER]$dir/butler"
+            displayName: Install butler
+
+          - ${{ each platform in parameters.platforms }}:
+              - pwsh: |
+                  if (-not $env:BUTLER_API_KEY -or $env:BUTLER_API_KEY.StartsWith('$(')) { throw 'Set the secret BUTLER_API_KEY in the Jam-Release-Auth variable group.' }
+                  if (-not $env:ITCH_PROJECT -or $env:ITCH_PROJECT.StartsWith('$(')) { throw 'Set the ITCH_PROJECT pipeline variable to <user>/<game>.' }
+                  $target = $env:ITCH_PROJECT + ':${{ platform.value.itchChannel }}'
+                  & $env:BUTLER push '$(Pipeline.Workspace)/${{ platform.value.artifactName }}/${{ platform.value.artifactName }}.zip' $target --userversion '$(Build.BuildNumber)'
+                  if ($LASTEXITCODE -ne 0) { throw "butler push failed (exit code $LASTEXITCODE)." }
+                displayName: Push ${{ platform.value.artifactName }} to ${{ platform.value.itchChannel }}
+                env:
+                  BUTLER_API_KEY: $(BUTLER_API_KEY)
+                  ITCH_PROJECT: $(ITCH_PROJECT)
+
+      - job: GoogleDrive
+        displayName: Google Drive
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: none
+          - ${{ each platform in parameters.platforms }}:
+              - download: current
+                artifact: ${{ platform.value.artifactName }}
+                displayName: Download ${{ platform.value.artifactName }}
+
+          - task: DownloadSecureFile@1
+            name: gdriveKey
+            displayName: Download the service account key
+            inputs:
+              secureFile: gdrive-service-account.json
+
+          - pwsh: |
+              $dir = Join-Path $env:AGENT_TEMPDIRECTORY 'rclone'
+              New-Item -ItemType Directory -Force -Path $dir | Out-Null
+              $ProgressPreference = 'SilentlyContinue'
+              Invoke-WebRequest -Uri 'https://downloads.rclone.org/rclone-current-linux-amd64.zip' -OutFile "$dir/rclone.zip" -MaximumRetryCount 4 -RetryIntervalSec 15
+              Expand-Archive -Path "$dir/rclone.zip" -DestinationPath $dir -Force
+              $rclone = (Get-ChildItem -Path $dir -Recurse -Filter rclone -File | Select-Object -First 1).FullName
+              chmod +x $rclone
+              & $rclone version
+              Write-Host "##vso[task.setvariable variable=RCLONE]$rclone"
+            displayName: Install rclone
+
+          # rclone reads the remote "gdrive" from RCLONE_CONFIG_GDRIVE_* variables, so no config file is written.
+          # Uploading a file whose name already exists replaces it, so the folder keeps one copy of each zip.
+          - ${{ each platform in parameters.platforms }}:
+              - pwsh: |
+                  $requiredVariables = @{
+                    RCLONE_CONFIG_GDRIVE_TEAM_DRIVE = 'GDRIVE_SHARED_DRIVE_ID'
+                    RCLONE_CONFIG_GDRIVE_ROOT_FOLDER_ID = 'GDRIVE_FOLDER_ID'
+                  }
+                  foreach ($name in $requiredVariables.Keys) {
+                    $value = [Environment]::GetEnvironmentVariable($name)
+                    if (-not $value -or $value.StartsWith('$(')) { throw "Set the $($requiredVariables[$name]) pipeline variable." }
+                  }
+                  & $env:RCLONE copyto '$(Pipeline.Workspace)/${{ platform.value.artifactName }}/${{ platform.value.artifactName }}.zip' 'gdrive:${{ platform.value.artifactName }}.zip' --ignore-times --stats-one-line -v
+                  if ($LASTEXITCODE -ne 0) { throw "rclone upload failed (exit code $LASTEXITCODE)." }
+                displayName: Upload ${{ platform.value.artifactName }}.zip
+                env:
+                  RCLONE_CONFIG_GDRIVE_TYPE: drive
+                  RCLONE_CONFIG_GDRIVE_SCOPE: drive
+                  RCLONE_CONFIG_GDRIVE_SERVICE_ACCOUNT_FILE: $(gdriveKey.secureFilePath)
+                  RCLONE_CONFIG_GDRIVE_TEAM_DRIVE: $(GDRIVE_SHARED_DRIVE_ID)
+                  RCLONE_CONFIG_GDRIVE_ROOT_FOLDER_ID: $(GDRIVE_FOLDER_ID)

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0kadd0u0fl2u"]
+
+[ext_resource type="PackedScene" path="res://scenes/custom_building.tscn" id="1_building"]
+[ext_resource type="PackedScene" uid="uid://ckx5j64d7ik4g" path="res://content/locations/tower.fbx" id="2_tower"]
+[ext_resource type="Material" uid="uid://cd45g08rvyux6" path="res://content/buildings/custom_location_material.tres" id="3_ktxwe"]
+
+[node name="Tower" unique_id=599503709 instance=ExtResource("1_building")]
+Model = ExtResource("2_tower")
+Material = ExtResource("3_ktxwe")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c7savegamescn"]
+
+[ext_resource type="Script" uid="uid://cgohdocc24pmf" path="res://src/savegame/nodes/SaveGameNode.cs" id="1_node"]
+
+[node name="SaveGame" type="Node"]
+script = ExtResource("1_node")

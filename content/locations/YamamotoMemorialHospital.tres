@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3 uid="uid://jflfd376akrf"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_y7ivv"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="2_s8aj0"]
+
+[resource]
+script = ExtResource("2_s8aj0")
+Id = "yamamoto"
+Name = "Yamamoto Memorial Hospital"
+metadata/_custom_type_script = "uid://poneqbahbady"

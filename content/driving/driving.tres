@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DrivingResource" format=3 uid="uid://dljk6xe3gaye1"]
+
+[ext_resource type="Script" uid="uid://8auxpqqmxx3f" path="res://src/driving/authoring/DrivingResource.cs" id="1_driving"]
+
+[resource]
+script = ExtResource("1_driving")
+Braking = 66.5
+Drag = 6.0

@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmyqkvp072rbb"]
+
+[ext_resource type="Texture2D" uid="uid://ch4n5gykr34qa" path="res://Assets/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png" id="1_5d4w4"]
+
+[sub_resource type="Gradient" id="Gradient_ioc5x"]
+colors = PackedColorArray(0.30980393, 0.53333336, 0.02745098, 1, 0.30980393, 0.53333336, 0.02745098, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ioc5x"]
+gradient = SubResource("Gradient_ioc5x")
+fill_to = Vector2(0.98717946, 0.0042735045)
+
+[resource]
+resource_name = "PolygonScifi_01_A_mat"
+depth_draw_mode = 1
+albedo_color = Color(0.31131342, 0.5332985, 0.027445503, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.3
+emission_operator = 1
+emission_texture = SubResource("GradientTexture2D_ioc5x")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("1_5d4w4")
+uv1_scale = Vector3(1, 1, 0)

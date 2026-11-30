@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GameWorldResource" format=3 uid="uid://c5gameworld"]
+
+[ext_resource type="Script" uid="uid://dh4f0ug6iakjc" path="res://src/world/authoring/GameWorldResource.cs" id="1_world"]
+[ext_resource type="Resource" uid="uid://bpef3ckd3a6ws" path="res://content/time/day_config.tres" id="2_day"]
+[ext_resource type="Script" uid="uid://bant2r2utqvs" path="res://src/items/authoring/ItemTypeResource.cs" id="3_kk3qg"]
+[ext_resource type="Resource" uid="uid://c8locregistry" path="res://content/locations/location_registry.tres" id="3_locations"]
+[ext_resource type="Resource" uid="uid://b4courierchr" path="res://content/characters/Courier/courier.tres" id="8_courier"]
+[ext_resource type="Resource" uid="uid://c15dy63ld72yt" path="res://content/characters/character_registry.tres" id="9_registry"]
+
+[resource]
+script = ExtResource("1_world")
+Day = ExtResource("2_day")
+LocationRegistry = ExtResource("3_locations")
+CharacterRegistry = ExtResource("9_registry")
+PlayerCharacter = ExtResource("8_courier")
+metadata/_custom_type_script = "uid://dh4f0ug6iakjc"

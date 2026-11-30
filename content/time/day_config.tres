@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DayConfigurationResource" format=3 uid="uid://bpef3ckd3a6ws"]
+
+[ext_resource type="Script" uid="uid://ceu01yp35x02o" path="res://src/time/authoring/DaySlotResource.cs" id="1_kyoet"]
+[ext_resource type="Script" uid="uid://u730no6ev0c8" path="res://src/time/authoring/DayConfigurationResource.cs" id="2_eci26"]
+
+[sub_resource type="Resource" id="Resource_i4gaq"]
+script = ExtResource("1_kyoet")
+Id = "e6fe9ca4-0447-4311-8569-3781be7aa67f"
+Name = "Morning"
+metadata/_custom_type_script = "uid://ceu01yp35x02o"
+
+[sub_resource type="Resource" id="Resource_xugd4"]
+script = ExtResource("1_kyoet")
+Id = "43ac3a01-1d3e-4b80-8d44-d36bec1b888e"
+Name = "Evening"
+metadata/_custom_type_script = "uid://ceu01yp35x02o"
+
+[sub_resource type="Resource" id="Resource_17ra8"]
+script = ExtResource("1_kyoet")
+Id = "b2d85f83-eab8-4175-802b-5bd24a57c468"
+Name = "Night"
+metadata/_custom_type_script = "uid://ceu01yp35x02o"
+
+[resource]
+script = ExtResource("2_eci26")
+Slots = Array[ExtResource("1_kyoet")]([SubResource("Resource_i4gaq"), SubResource("Resource_xugd4"), SubResource("Resource_17ra8")])
+metadata/_custom_type_script = "uid://u730no6ev0c8"

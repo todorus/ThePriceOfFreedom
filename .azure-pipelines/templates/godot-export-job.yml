@@ -1,0 +1,81 @@
+# Exports the game once per platform, in parallel, each on its own agent image, with the run's build number
+# stamped in. Every platform's export folder is zipped to <artifactName>.zip and published as the pipeline
+# artifact <artifactName>. The SmokeTest stage (smoke-test-job.yml) then starts that zip.
+#
+# platforms maps a matrix job name to:
+#   imageName     the hosted agent image (ubuntu-latest, windows-latest, macos-latest)
+#   preset        the export preset's name in export_presets.cfg
+#   artifactName  name of the zip and of the pipeline artifact
+#   exportFile    the exported binary's file name (also what the smoke test starts)
+#   itchChannel   the itch.io channel (not used here; see the Upload stage)
+parameters:
+  - name: platforms
+    type: object
+
+jobs:
+  - job: Export
+    displayName: Export
+    timeoutInMinutes: 90
+    strategy:
+      matrix: ${{ parameters.platforms }}
+    pool:
+      vmImage: $(imageName)
+    steps:
+      - checkout: self
+        lfs: true
+
+      # Godot's export publishes the C# assemblies with the .NET SDK.
+      - task: UseDotNet@2
+        displayName: Install .NET 8 SDK
+        inputs:
+          packageType: sdk
+          version: 8.x
+
+      - template: install-godot.yml
+        parameters:
+          exportTemplates: true
+
+      # Writes the run's build number into project.godot (application/config/version) on this agent only, so the
+      # export carries it and the start menu shows it. Nothing is committed.
+      - pwsh: >
+          & '$(Build.SourcesDirectory)/.azure-pipelines/scripts/set-build-number.ps1'
+          -ProjectFile '$(Build.SourcesDirectory)/project.godot'
+          -BuildNumber '$(Build.BuildNumber)'
+        displayName: Stamp build number $(Build.BuildNumber)
+
+      # Builds the C# assemblies first, so the editor plugins and tool scripts load while importing.
+      - pwsh: dotnet build InteractiveFiction.csproj
+        displayName: Build C#
+
+      - pwsh: |
+          & $env:GODOT --headless --path . --import
+          if ($LASTEXITCODE -ne 0) { throw "Godot import failed (exit code $LASTEXITCODE)." }
+        displayName: Import project
+
+      - pwsh: |
+          $out = Join-Path $env:BUILD_ARTIFACTSTAGINGDIRECTORY '$(artifactName)'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $binary = Join-Path $out '$(exportFile)'
+
+          & $env:GODOT --headless --path . --export-release '$(preset)' $binary
+          if ($LASTEXITCODE -ne 0) { throw "Godot export failed (exit code $LASTEXITCODE)." }
+          # Godot can report an export error and still exit with 0.
+          if (-not (Test-Path $binary)) { throw "The export produced no $binary." }
+
+          Get-ChildItem -Recurse $out | ForEach-Object { Write-Host $_.FullName.Substring($out.Length) }
+        displayName: Export $(preset)
+
+      - task: ArchiveFiles@2
+        displayName: Zip $(artifactName)
+        inputs:
+          rootFolderOrFile: $(Build.ArtifactStagingDirectory)/$(artifactName)
+          includeRootFolder: false
+          archiveType: zip
+          archiveFile: $(Build.ArtifactStagingDirectory)/$(artifactName).zip
+          replaceExistingArchive: true
+
+      - task: PublishPipelineArtifact@1
+        displayName: Publish $(artifactName)
+        inputs:
+          targetPath: $(Build.ArtifactStagingDirectory)/$(artifactName).zip
+          artifact: $(artifactName)

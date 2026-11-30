@@ -1,0 +1,153 @@
+[gd_resource type="Resource" script_class="CreditsResource" format=3 uid="uid://bcreditsgame1"]
+
+[ext_resource type="Script" uid="uid://dicelfk224hdx" path="res://src/credits/authoring/CreditsResource.cs" id="1_credits"]
+[ext_resource type="Script" uid="uid://bguw7l562l056" path="res://src/credits/authoring/CreditResource.cs" id="2_credit"]
+[ext_resource type="AudioStream" uid="uid://xqpw2q7jervs" path="res://content/characters/Courier/barks/audio/Courier_delivery_for_you_1.ogg" id="3_courier"]
+[ext_resource type="AudioStream" uid="uid://brwfflyhjgq5e" path="res://content/characters/Father/barks/audio/Father_trying_to_speak_1.ogg" id="3_father"]
+[ext_resource type="AudioStream" uid="uid://djc4oobds117m" path="res://content/characters/Heiress/barks/audio/Heiress_it_was_perfect_1.ogg" id="3_heiress"]
+[ext_resource type="AudioStream" uid="uid://dfmf7exxsnkb4" path="res://content/characters/Mechanic/barks/audio/Mechanic_backstabbing_bastards_1.ogg" id="3_mechanic"]
+[ext_resource type="AudioStream" uid="uid://dxki2glcgmqxp" path="res://content/characters/Shepard/barks/audio/Shepard_a_mercy_1.ogg" id="3_shepard"]
+[ext_resource type="AudioStream" uid="uid://co1l8xojndr8e" path="res://content/characters/Treasurer/barks/audio/Treasurer_cost_of_cover_up_1.ogg" id="3_treasurer"]
+[ext_resource type="Texture2D" uid="uid://dr6a1d8tm3hom" path="res://content/characters/Courier/courier.png" id="3_xiq50"]
+[ext_resource type="Script" uid="uid://bj5hc0hsj03uf" path="res://src/credits/authoring/CreditPairResource.cs" id="4_pair"]
+[ext_resource type="Texture2D" uid="uid://hiunsot68bka" path="res://content/characters/Heiress/heiress.png" id="5_d378i"]
+[ext_resource type="Texture2D" uid="uid://cqfk8mn5xta5d" path="res://content/characters/Mechanic/mechanic.png" id="7_d378i"]
+[ext_resource type="Texture2D" uid="uid://cgu4fb6vqtasl" path="res://content/characters/Shepard/shepard.png" id="9_ca5u7"]
+[ext_resource type="Texture2D" uid="uid://cak6lhugga63b" path="res://content/characters/Father/father.png" id="11_rqot1"]
+[ext_resource type="Texture2D" uid="uid://bvg82t2733478" path="res://content/characters/Treasurer/treasurer.png" id="13_gne5t"]
+[ext_resource type="Texture2D" uid="uid://dc2ibdndkwwdg" path="res://content/credits/todorus/Notes - page 141.svg" id="15_0khsu"]
+[ext_resource type="Texture2D" uid="uid://c1umphjbotnaq" path="res://content/credits/zee/mechanic-concept.png" id="16_0khsu"]
+[ext_resource type="Texture2D" uid="uid://m2e7ydkqk7kj" path="res://content/credits/zee/shepard-concept.png" id="17_k7qaq"]
+[ext_resource type="Texture2D" uid="uid://ccim26rvgo13f" path="res://content/credits/zee/treasurer-concept.png" id="18_lo1gh"]
+[ext_resource type="Texture2D" uid="uid://bjyvbqlksf1cg" path="res://content/credits/unt/editing2.png" id="19_0khsu"]
+[ext_resource type="Texture2D" uid="uid://cvknoo1bkp7qg" path="res://content/credits/kyrion/model.png" id="20_k7qaq"]
+
+[sub_resource type="Resource" id="Pair_courier"]
+script = ExtResource("4_pair")
+Image = ExtResource("3_xiq50")
+Sound = ExtResource("3_courier")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Pair_heiress"]
+script = ExtResource("4_pair")
+Image = ExtResource("5_d378i")
+Sound = ExtResource("3_heiress")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_gm273"]
+script = ExtResource("2_credit")
+Role = "Red & Suzy"
+Name = "Tiffany Jane"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Pair_courier"), SubResource("Pair_heiress")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[sub_resource type="Resource" id="Pair_mechanic"]
+script = ExtResource("4_pair")
+Image = ExtResource("7_d378i")
+Sound = ExtResource("3_mechanic")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Pair_shepard"]
+script = ExtResource("4_pair")
+Image = ExtResource("9_ca5u7")
+Sound = ExtResource("3_shepard")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_xpj4f"]
+script = ExtResource("2_credit")
+Role = "Damon & Abel"
+Name = "Dre Ayala"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Pair_mechanic"), SubResource("Pair_shepard")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[sub_resource type="Resource" id="Pair_father"]
+script = ExtResource("4_pair")
+Image = ExtResource("11_rqot1")
+Sound = ExtResource("3_father")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_5bjou"]
+script = ExtResource("2_credit")
+Role = "David"
+Name = "Matthew Chang"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Pair_father")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[sub_resource type="Resource" id="Pair_treasurer"]
+script = ExtResource("4_pair")
+Image = ExtResource("13_gne5t")
+Sound = ExtResource("3_treasurer")
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_b76j5"]
+script = ExtResource("2_credit")
+Role = "Harold"
+Name = "Mike Harrison-Wood"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Pair_treasurer")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[sub_resource type="Resource" id="Resource_p1aua"]
+script = ExtResource("4_pair")
+Image = ExtResource("15_0khsu")
+MinimumSeconds = 3.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_u2wmv"]
+script = ExtResource("2_credit")
+Role = "Design, Coding and Production"
+Name = "Theo \"todorus\" van den Bogaart-Patel"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Resource_p1aua")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[sub_resource type="Resource" id="Resource_lt4ny"]
+script = ExtResource("4_pair")
+Image = ExtResource("16_0khsu")
+MinimumSeconds = 2.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_hntex"]
+script = ExtResource("4_pair")
+Image = ExtResource("17_k7qaq")
+MinimumSeconds = 2.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_mroui"]
+script = ExtResource("4_pair")
+Image = ExtResource("18_lo1gh")
+MinimumSeconds = 2.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_placeholder1"]
+script = ExtResource("2_credit")
+Role = "Writing and 2D Art"
+Name = "Zainab Ahmet @zeenaab"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Resource_lt4ny"), SubResource("Resource_hntex"), SubResource("Resource_mroui")])
+
+[sub_resource type="Resource" id="Resource_fbjtm"]
+script = ExtResource("4_pair")
+Image = ExtResource("19_0khsu")
+MinimumSeconds = 3.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_placeholder2"]
+script = ExtResource("2_credit")
+Role = "Music and Editing"
+Name = "Will Feather"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Resource_fbjtm")])
+
+[sub_resource type="Resource" id="Resource_js4om"]
+script = ExtResource("4_pair")
+Image = ExtResource("20_k7qaq")
+MinimumSeconds = 3.0
+metadata/_custom_type_script = "uid://bj5hc0hsj03uf"
+
+[sub_resource type="Resource" id="Resource_k7qaq"]
+script = ExtResource("2_credit")
+Role = "3D Art"
+Name = "Kyrion"
+Pairs = Array[ExtResource("4_pair")]([SubResource("Resource_js4om")])
+metadata/_custom_type_script = "uid://bguw7l562l056"
+
+[resource]
+script = ExtResource("1_credits")
+People = Array[ExtResource("2_credit")]([SubResource("Resource_gm273"), SubResource("Resource_xpj4f"), SubResource("Resource_5bjou"), SubResource("Resource_b76j5"), SubResource("Resource_u2wmv"), SubResource("Resource_placeholder1"), SubResource("Resource_placeholder2"), SubResource("Resource_k7qaq")])

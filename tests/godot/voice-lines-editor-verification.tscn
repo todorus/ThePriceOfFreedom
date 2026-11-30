@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bgsjoriq033m7"]
+
+[ext_resource type="Script" uid="uid://8eqddl36wsam" path="res://tests/godot/VoiceLinesEditorVerificationNode.cs" id="1"]
+
+[node name="VoiceLinesEditorVerification" type="Node" unique_id=858121085]
+script = ExtResource("1")

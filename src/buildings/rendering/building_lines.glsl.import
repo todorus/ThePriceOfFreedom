@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bn82jp0fyl4ml"
+path="res://.godot/imported/building_lines.glsl-8b7cd8aa953d07f67893ea0b57c75900.res"
+
+[deps]
+
+source_file="res://src/buildings/rendering/building_lines.glsl"
+dest_files=["res://.godot/imported/building_lines.glsl-8b7cd8aa953d07f67893ea0b57c75900.res"]
+
+[params]
+

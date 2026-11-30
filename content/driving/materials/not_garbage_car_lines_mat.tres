@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bjeiqc400y42h"]
+
+[ext_resource type="Shader" uid="uid://c0njlbke6a7ac" path="res://src/driving/nodes/car_lines.gdshader" id="1_1xcxg"]
+
+[resource]
+resource_name = "car_lines_mat"
+render_priority = -1
+shader = ExtResource("1_1xcxg")
+shader_parameter/line_color = Color(0.020383937, 0.020382557, 0.03162149, 0.7490196)
+shader_parameter/line_width = 2.0
+shader_parameter/depth_threshold = 0.5
+shader_parameter/crease_angle = 46.5

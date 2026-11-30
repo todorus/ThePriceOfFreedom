@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c7newgameconf"]
+
+[node name="NewGameConfirm" type="ConfirmationDialog"]
+title = "New game"
+initial_position = 2
+size = Vector2i(420, 140)
+ok_button_text = "Start new game"
+dialog_text = "Starting a new game replaces your saved game."
+dialog_autowrap = true

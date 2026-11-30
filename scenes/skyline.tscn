@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dasfn415j7k7x"]
+
+[ext_resource type="Script" uid="uid://csipmcyponkkd" path="res://src/driving/nodes/SkylineNode.cs" id="1_skyline"]
+[ext_resource type="Resource" path="res://content/driving/skyline.tres" id="2_settings"]
+[ext_resource type="Script" uid="uid://i5qo2opwp384" path="res://addons/blipsblops/geometry/nodes/BlocksNode.cs" id="3_blocks"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_towers"]
+albedo_color = Color(0.42, 0.43, 0.47, 1)
+roughness = 0.8
+
+[node name="Skyline" type="Node3D" unique_id=1433944605]
+script = ExtResource("1_skyline")
+Settings = ExtResource("2_settings")
+
+[node name="Blocks" type="Node3D" parent="." unique_id=1851326164]
+script = ExtResource("3_blocks")
+Material = SubResource("StandardMaterial3D_towers")
+Layers = 9
+ChunkSize = 400.0
+
+[connection signal="BlocksChanged" from="." to="Blocks" method="OnBlocks"]

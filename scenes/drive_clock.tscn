@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://c8driveclock"]
+
+[ext_resource type="Script" uid="uid://bv6q3mxbtbylo" path="res://src/driving/nodes/DriveClockNode.cs" id="1_clock"]
+[ext_resource type="Theme" uid="uid://nfkm7iyj2qff" path="res://content/ui/driving_theme.tres" id="2_2on4f"]
+
+[node name="DriveClock" type="CanvasLayer" unique_id=157007970]
+visible = false
+script = ExtResource("1_clock")
+
+[node name="Time" type="HBoxContainer" parent="." unique_id=178885836]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 24.0
+offset_right = 240.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme = ExtResource("2_2on4f")
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Minutes" type="Label" parent="Time" unique_id=1093627415]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+
+[node name="Colon" type="Label" parent="Time" unique_id=2004871336]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = ":"
+
+[node name="Seconds" type="Label" parent="Time" unique_id=688213940]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[node name="Dot" type="Label" parent="Time" unique_id=1529930672]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = "."
+
+[node name="Milliseconds" type="Label" parent="Time" unique_id=371855298]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[connection signal="MillisecondsChanged" from="." to="Time/Milliseconds" method="set_text"]
+[connection signal="MinutesChanged" from="." to="Time/Minutes" method="set_text"]
+[connection signal="SecondsChanged" from="." to="Time/Seconds" method="set_text"]

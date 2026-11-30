@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotDirectorNode.cs" id="1_director"]
+[ext_resource type="Resource" path="res://content/trailer/close_up.tres" id="2_shot"]
+[ext_resource type="Script" uid="uid://bvia6nym0uv2h" path="res://src/driving/nodes/HighwayNode.cs" id="3_highway"]
+[ext_resource type="Script" uid="uid://dfwxqca0bs71n" path="res://src/driving/nodes/GantriesNode.cs" id="4_gantries"]
+[ext_resource type="Resource" path="res://content/driving/gantries.tres" id="5_gantry_settings"]
+[ext_resource type="PackedScene" uid="uid://c8gantryfull" path="res://scenes/gantry/gantry.tscn" id="6_gantry"]
+[ext_resource type="PackedScene" uid="uid://c8signexitpl" path="res://scenes/gantry/signs/sign_exit.tscn" id="7_sign_exit"]
+[ext_resource type="PackedScene" uid="uid://c8signcitypl" path="res://scenes/gantry/signs/sign_city.tscn" id="8_sign_city"]
+[ext_resource type="PackedScene" uid="uid://c8signadvert" path="res://scenes/gantry/signs/sign_ad.tscn" id="9_sign_ad"]
+[ext_resource type="PackedScene" uid="uid://dasfn415j7k7x" path="res://scenes/skyline.tscn" id="10_skyline"]
+[ext_resource type="PackedScene" uid="uid://bw6yjucs17trf" path="res://scenes/driving/under_fog.tscn" id="11_under_fog"]
+[ext_resource type="PackedScene" uid="uid://c8motionblur" path="res://scenes/driving/motion_blur.tscn" id="12_motion_blur"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotRoadPreviewNode.cs" id="13_preview"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotRideLineNode.cs" id="13_ride_line"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotTrafficNode.cs" id="14_traffic"]
+[ext_resource type="PackedScene" uid="uid://cbib32i26ly2s" path="res://scenes/driving/traffic_car.tscn" id="15_car"]
+[ext_resource type="PackedScene" uid="uid://cy326lqr2m0nl" path="res://scenes/driving/traffic_car2.tscn" id="15_car2"]
+[ext_resource type="PackedScene" uid="uid://xi4f0fu2gwvj" path="res://scenes/driving/traffic_car3.tscn" id="15_car3"]
+[ext_resource type="Script" uid="uid://c7vskif1oucnk" path="res://src/driving/authoring/CarTypeResource.cs" id="15_car_type"]
+[ext_resource type="Resource" path="res://content/driving/traffic.tres" id="16_traffic_settings"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotRiderNode.cs" id="17_rider"]
+[ext_resource type="PackedScene" uid="uid://dj2yp7r7n41m6" path="res://scenes/driving/bike.tscn" id="18_bike"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotReelNode.cs" id="19_reel"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotStillNode.cs" id="20_still"]
+[ext_resource type="Script" path="res://src/trailer/nodes/ShotMoveNode.cs" id="21_move"]
+
+[sub_resource type="Resource" id="CarType_traffic_car"]
+script = ExtResource("15_car_type")
+Scene = ExtResource("15_car")
+Weight = 0.7
+
+[sub_resource type="Resource" id="CarType_traffic_car2"]
+script = ExtResource("15_car_type")
+Scene = ExtResource("15_car2")
+
+[sub_resource type="Resource" id="CarType_traffic_car3"]
+script = ExtResource("15_car_type")
+Scene = ExtResource("15_car3")
+Weight = 0.7
+
+[sub_resource type="Curve3D" id="Curve3D_orbit"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 3, 0, 2.5, -6, 2.4, 5, -3.5, 0, 0, 3.5, 0, 0, 0, 2.8, 7.5, -3, 0, 2.5, 0, 0, 0, 6, 2.2, 4),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.01, 0.01, 0.035, 1)
+sky_horizon_color = Color(0.07, 0.04, 0.11, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.02, 1)
+ground_horizon_color = Color(0.07, 0.04, 0.11, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_shot"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.38, 0.6, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.6
+glow_levels/5 = 0.3
+glow_intensity = 1.4
+fog_enabled = true
+fog_light_color = Color(0.07, 0.03, 0.09, 1)
+fog_density = 0.003
+fog_sky_affect = 0.6
+fog_height = -30.0
+fog_height_density = 0.008
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.002
+volumetric_fog_albedo = Color(0.5, 0.5, 0.7, 1)
+volumetric_fog_length = 240.0
+volumetric_fog_detail_spread = 1.2
+
+[node name="Shot" type="Node3D"]
+script = ExtResource("1_director")
+Shot = ExtResource("2_shot")
+
+[node name="Highway" type="Node3D" parent="."]
+script = ExtResource("3_highway")
+RoadColor = Color(0.11500419, 0.16688055, 0.2625171, 1)
+
+[node name="Gantries" type="Node3D" parent="."]
+script = ExtResource("4_gantries")
+Settings = ExtResource("5_gantry_settings")
+GantryScene = ExtResource("6_gantry")
+Signs = Array[PackedScene]([ExtResource("7_sign_exit"), ExtResource("8_sign_city"), ExtResource("9_sign_ad")])
+
+[node name="Skyline" parent="." instance=ExtResource("10_skyline")]
+
+[node name="UnderFog" parent="." instance=ExtResource("11_under_fog")]
+
+[node name="RoadPreview" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+script = ExtResource("13_preview")
+
+[node name="RideLine" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+script = ExtResource("13_ride_line")
+
+[node name="Traffic" type="Node3D" parent="."]
+script = ExtResource("14_traffic")
+CarTypes = Array[ExtResource("15_car_type")]([SubResource("CarType_traffic_car"), SubResource("CarType_traffic_car2"), SubResource("CarType_traffic_car3")])
+Settings = ExtResource("16_traffic_settings")
+
+[node name="Rider" type="Node3D" parent="."]
+script = ExtResource("17_rider")
+
+[node name="Bike" parent="Rider" instance=ExtResource("18_bike")]
+
+[node name="Reel" type="Node" parent="."]
+script = ExtResource("19_reel")
+
+[node name="LowSide" type="Camera3D" parent="Reel"]
+transform = Transform3D(0.77254087, 0.023502756, 0.63452995, 0, 0.9993148, -0.03701425, -0.63496506, 0.028595021, 0.77201146, 5.5, 0.45, 6.5)
+fov = 50.0
+script = ExtResource("20_still")
+
+[node name="Chase" type="Camera3D" parent="Reel"]
+transform = Transform3D(0.33696416, 0.08364788, -0.9377943, 0, 0.9960456, 0.08884368, 0.9415175, -0.029937137, 0.33563167, -8, 1.6, 2.5)
+fov = 40.0
+script = ExtResource("20_still")
+
+[node name="Orbit" type="Path3D" parent="Reel"]
+curve = SubResource("Curve3D_orbit")
+script = ExtResource("21_move")
+Target = Vector3(0, 0.8, -1)
+FovFrom = 45.0
+FovTo = 35.0
+
+[node name="Camera" type="Camera3D" parent="Reel/Orbit"]
+transform = Transform3D(0.70710677, 0.016662037, -0.70691043, 0, 0.9997223, 0.02356368, 0.70710677, -0.016662037, 0.70691043, -6, 1, 5)
+fov = 45.0
+
+[node name="MotionBlur" parent="." instance=ExtResource("12_motion_blur")]
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 30, 0)
+light_color = Color(0.5416871, 0.65507436, 0.9999992, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="CarLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.55667, 0, 30, 0)
+visible = false
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 0.0
+light_cull_mask = 2
+sky_mode = 1
+
+[node name="UnderLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, -40, 0)
+light_color = Color(0.9, 0.5, 0.75, 1)
+light_energy = 0.3
+light_volumetric_fog_energy = 0.0
+light_cull_mask = 8
+sky_mode = 1
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_shot")
+
+[connection signal="Prepared" from="." to="Highway" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Gantries" method="OnPrepared"]
+[connection signal="Prepared" from="." to="Skyline" method="OnPrepared"]
+[connection signal="Previewed" from="." to="RoadPreview" method="OnPreviewed"]
+[connection signal="Staged" from="." to="Traffic" method="OnStaged"]
+[connection signal="Staged" from="." to="Rider" method="OnStaged"]
+[connection signal="Staged" from="." to="RideLine" method="OnStaged"]
+[connection signal="Staged" from="." to="Reel" method="OnStaged"]
+[connection signal="Moved" from="Rider" to="Rider/Bike/Trail" method="OnBikeMoved"]
+[connection signal="SpeedChanged" from="Rider" to="Rider/Bike/Lean" method="OnBikeSpeedChanged"]
+[connection signal="SpeedChanged" from="Rider" to="MotionBlur" method="OnBikeSpeedChanged"]
+[connection signal="TurnChanged" from="Rider" to="Rider/Bike/Lean" method="OnBikeTurnChanged"]
+[connection signal="Settled" from="Rider" to="Reel" method="OnSettled"]
+[connection signal="Framed" from="Reel" to="UnderFog" method="OnCameraFramed"]
+[connection signal="Framed" from="Reel" to="MotionBlur" method="OnCameraFramed"]
+[connection signal="Placed" from="Reel/Orbit" to="Reel/Orbit/Camera" method="set_global_transform"]
+[connection signal="FovChanged" from="Reel/Orbit" to="Reel/Orbit/Camera" method="set_fov"]
+[connection signal="Selected" from="Reel/Orbit" to="Reel/Orbit/Camera" method="make_current"]
+
+[editable path="Rider/Bike"]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HeadlightResource" format=3]
+
+[ext_resource type="Script" path="res://src/driving/authoring/HeadlightResource.cs" id="1_headlight"]
+
+[resource]
+script = ExtResource("1_headlight")
+BeamEnabled = true
+Energy = 30.0
+Range = 40.0
+Spread = 25.0
+Pitch = 6.0
+FogEnergy = 2.0
+CastShadows = true
+BeamSeparation = 0.0
+LensesEnabled = true
+LensSpacing = 0.0
+LensSize = 0.3
+LensGlow = 6.0

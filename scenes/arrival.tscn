@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8arrivalscn"]
+
+[ext_resource type="Script" uid="uid://fg0nqxo4ogoi" path="res://src/driving/nodes/ArrivalNode.cs" id="1_arrival"]
+[ext_resource type="Script" uid="uid://c7ccvijeai5sh" path="res://src/driving/nodes/ScreenFadeNode.cs" id="2_fade"]
+
+[node name="Arrival" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_arrival")
+
+[node name="Fade" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("2_fade")
+
+[connection signal="FadeChanged" from="." to="Fade" method="OnFadeChanged"]

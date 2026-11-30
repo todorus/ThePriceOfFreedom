@@ -1,0 +1,383 @@
+[gd_scene format=3 uid="uid://c7citymapscn"]
+
+[ext_resource type="Script" uid="uid://2csho4hwkf4t" path="res://src/roads/nodes/RoadNetworkNode.cs" id="1_node"]
+[ext_resource type="Resource" uid="uid://b7roadcitymp" path="res://content/roads/city_map.tres" id="2_network"]
+[ext_resource type="Script" uid="uid://b2ssyxcl08rk7" path="res://src/roads/nodes/CityMapNode.cs" id="3_game"]
+[ext_resource type="Script" uid="uid://cjqrkxjawwwbw" path="res://src/roads/nodes/MapLinesNode.cs" id="4_lines"]
+[ext_resource type="Script" uid="uid://db3a6rq8eso4c" path="res://src/roads/nodes/LocationMarkersNode.cs" id="5_markers"]
+[ext_resource type="PackedScene" uid="uid://c8locmarkers" path="res://scenes/location_marker.tscn" id="6_marker"]
+[ext_resource type="Resource" uid="uid://c15dy63ld72yt" path="res://content/characters/character_registry.tres" id="7_characters"]
+[ext_resource type="Script" uid="uid://c1dy5apoknjqi" path="res://src/story/nodes/StoryNode.cs" id="8_story"]
+[ext_resource type="Script" uid="uid://c0k4xlohxv7f7" path="res://src/items/nodes/ItemStoryNode.cs" id="9_items"]
+[ext_resource type="Script" uid="uid://devskr0aluyok" path="res://src/characters/nodes/CharacterStoryNode.cs" id="10_characters"]
+[ext_resource type="Shader" uid="uid://b3lb4vtjpqpx6" path="res://src/buildings/nodes/hologram_mesh.gdshader" id="10_f3btp"]
+[ext_resource type="Script" uid="uid://dtofd2oocagp3" path="res://src/locations/nodes/LocationStoryNode.cs" id="11_locations"]
+[ext_resource type="Script" uid="uid://b4iq0qvv7womc" path="res://src/time/nodes/TimeStoryNode.cs" id="12_time"]
+[ext_resource type="Script" uid="uid://d4f8xsqpp27jl" path="res://src/time/nodes/ClockStoryNode.cs" id="13_clock"]
+[ext_resource type="Script" uid="uid://3tjbv6l160ms" path="res://src/dialog/nodes/StageStoryNode.cs" id="13_stage"]
+[ext_resource type="Resource" uid="uid://gcxxbfct14n0" path="res://content/locations/BravoLabs.tres" id="13_upi8y"]
+[ext_resource type="Resource" uid="uid://bpef3ckd3a6ws" path="res://content/time/day_config.tres" id="14_day"]
+[ext_resource type="PackedScene" uid="uid://bt3d3mqxaodlv" path="res://content/locations/labs.fbx" id="14_eboru"]
+[ext_resource type="Resource" uid="uid://jflfd376akrf" path="res://content/locations/YamamotoMemorialHospital.tres" id="15_kyvyy"]
+[ext_resource type="Script" uid="uid://cxhijed0i3uvl" path="res://src/dialog/nodes/DialogNode.cs" id="15_presenter"]
+[ext_resource type="PackedScene" uid="uid://csa4wcbb87x1x" path="res://content/locations/hospital.fbx" id="16_6m66d"]
+[ext_resource type="Theme" uid="uid://dsxfwh37awc5n" path="res://content/ui/dialog_theme.tres" id="16_theme"]
+[ext_resource type="Resource" uid="uid://bt6ljn5lou7pv" path="res://content/locations/HighGarden.tres" id="17_ptsrj"]
+[ext_resource type="Script" uid="uid://dm1t03nco1tdd" path="res://src/dialog/nodes/DialogScrollNode.cs" id="17_scroll"]
+[ext_resource type="Script" uid="uid://bnfqi0v8enabb" path="res://src/dialog/nodes/DialogColumnNode.cs" id="18_column"]
+[ext_resource type="PackedScene" uid="uid://drb5bsjkagdus" path="res://content/locations/gardens.fbx" id="18_y3fbi"]
+[ext_resource type="Shader" uid="uid://d27ouyyrctnrx" path="res://src/dialog/nodes/reveal.gdshader" id="19_reveal"]
+[ext_resource type="Script" uid="uid://jxe1nuk2n4sr" path="res://src/dialog/nodes/DialogCastNode.cs" id="20_cast"]
+[ext_resource type="PackedScene" uid="uid://bh40bvc1bx47u" path="res://scenes/dialog/cast_member.tscn" id="20_cast_member"]
+[ext_resource type="Script" uid="uid://u2ylpoyk8wc8" path="res://src/buildings/nodes/BuildingsNode.cs" id="21_buildings"]
+[ext_resource type="Resource" uid="uid://ckckrjw6vb1x8" path="res://content/buildings/city_buildings.tres" id="22_buildings"]
+[ext_resource type="Shader" uid="uid://invow0gcr5bo" path="res://src/buildings/nodes/hologram_cuboid.gdshader" id="23_hologram"]
+[ext_resource type="Script" uid="uid://i5qo2opwp384" path="res://addons/blipsblops/geometry/nodes/BlocksNode.cs" id="24_blocks"]
+[ext_resource type="Script" uid="uid://kkmjv3gpi8qe" path="res://src/roads/nodes/RoutePreviewNode.cs" id="24_route"]
+[ext_resource type="Resource" uid="uid://c8locregistry" path="res://content/locations/location_registry.tres" id="25_locations"]
+[ext_resource type="Script" uid="uid://bims4370vswpd" path="res://src/missions/nodes/MissionNode.cs" id="26_mission"]
+[ext_resource type="PackedScene" uid="uid://b0kadd0u0fl2u" path="res://scenes/tower.tscn" id="27_tower"]
+[ext_resource type="Script" uid="uid://o43vx0gf2vs3" path="res://src/buildings/nodes/CustomBuildingOutlineRenderer.cs" id="28_outlines"]
+[ext_resource type="Resource" uid="uid://ueokjgpc215b" path="res://content/locations/KinashiTower.tres" id="29_tower_location"]
+[ext_resource type="Script" uid="uid://x8oi1amyoyt2" path="res://src/dialog/nodes/DialogBarkNode.cs" id="30_bark"]
+[ext_resource type="Script" uid="uid://c5rqs8oh7ny37" path="res://src/conversations/nodes/ConversationNode.cs" id="31_conversation"]
+[ext_resource type="Script" uid="uid://dvee72rw88gqf" path="res://src/locations/nodes/MapOptionsNode.cs" id="32_options"]
+[ext_resource type="PackedScene" uid="uid://b7mapconvrow" path="res://scenes/map/option_conversation_row.tscn" id="33_conversation_row"]
+[ext_resource type="PackedScene" uid="uid://b7mapmissrow" path="res://scenes/map/option_mission_row.tscn" id="34_mission_row"]
+[ext_resource type="PackedScene" uid="uid://b7y2sth7522ou" path="res://scenes/chapters/chapter_screen.tscn" id="35_chapter_screen"]
+[ext_resource type="PackedScene" uid="uid://bpowershift01" path="res://scenes/chapters/power_shift_screen.tscn" id="36_power_shift_screen"]
+[ext_resource type="PackedScene" uid="uid://bcreditsscrn1" path="res://scenes/credits/credits_screen.tscn" id="37_credits_screen"]
+[ext_resource type="AudioStream" uid="uid://gcupcec88xeo" path="res://content/music/BGM03_Map 1 01.01.ogg" id="40_2c1wc"]
+[ext_resource type="Script" uid="uid://d3exdjhiojysa" path="res://src/music/nodes/MusicCueNode.cs" id="90_music_cue"]
+[ext_resource type="Script" uid="uid://uxijd3pwhtf8" path="res://src/dialog/nodes/DialogAdvanceNode.cs" id="41_advance"]
+[ext_resource type="Script" uid="uid://cp5qau004pbsw" path="res://src/dialog/nodes/DialogOptionsNode.cs" id="42_text_options"]
+[ext_resource type="Script" uid="uid://qj8rj30lqffj" path="res://src/dialog/nodes/DialogSkipNode.cs" id="43_debug_skip"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="48_h3v6g"]
+[ext_resource type="PackedScene" uid="uid://d2231ym3jswej" path="res://scenes/pause_menu.tscn" id="99_pause_menu"]
+[ext_resource type="PackedScene" uid="uid://c8locmusicscn" path="res://scenes/location_music.tscn" id="100_location_music"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(1000, 1000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hologram"]
+render_priority = -10
+shader = ExtResource("23_hologram")
+shader_parameter/fill_color = Color(0.35, 0.3, 0.9, 0.12)
+shader_parameter/outline_color = Color(0.55, 0.5, 1, 0.6)
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pgiq5"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("10_f3btp")
+shader_parameter/fill_color = Color(0, 0.3764706, 0.47843137, 0.9137255)
+shader_parameter/outline_color = Color(0.3019608, 0.9490196, 1, 1)
+shader_parameter/highlight_fill_color = Color(0.8148334, 3.8119553e-05, 0.602672, 0.7411765)
+shader_parameter/highlight_outline_color = Color(1, 0.5097892, 0.8114118, 1)
+shader_parameter/highlight_amount = 0.0
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dmj55"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("10_f3btp")
+shader_parameter/fill_color = Color(0, 0.3764706, 0.47843137, 0.9137255)
+shader_parameter/outline_color = Color(0.3019608, 0.9490196, 1, 1)
+shader_parameter/highlight_fill_color = Color(0.8148334, 3.8119553e-05, 0.602672, 0.7411765)
+shader_parameter/highlight_outline_color = Color(1, 0.5097892, 0.8114118, 1)
+shader_parameter/highlight_amount = 0.0
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gldwy"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("10_f3btp")
+shader_parameter/fill_color = Color(0, 0.3764706, 0.47843137, 0.9137255)
+shader_parameter/outline_color = Color(0.3019608, 0.9490196, 1, 1)
+shader_parameter/highlight_fill_color = Color(0.8148334, 3.8119553e-05, 0.602672, 0.7411765)
+shader_parameter/highlight_outline_color = Color(1, 0.5097892, 0.8114118, 1)
+shader_parameter/highlight_amount = 0.0
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5yedl"]
+resource_local_to_scene = true
+render_priority = -10
+shader = ExtResource("10_f3btp")
+shader_parameter/fill_color = Color(0, 0.3764706, 0.47843137, 0.9137255)
+shader_parameter/outline_color = Color(0.3019608, 0.9490196, 1, 1)
+shader_parameter/highlight_fill_color = Color(0.8148334, 3.8119553e-05, 0.602672, 0.7411765)
+shader_parameter/highlight_outline_color = Color(1, 0.5097892, 0.8114118, 1)
+shader_parameter/highlight_amount = 0.0
+shader_parameter/outline_width = 1.25
+shader_parameter/outline_energy = 1.0
+
+[sub_resource type="Environment" id="Environment_neon"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.25, 0.3, 1)
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.05
+glow_hdr_threshold = 0.9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+bg_color = Color(0.03, 0.03, 0.06, 0.88)
+border_width_left = 2
+border_color = Color(1, 0.15, 0.75, 0.6)
+
+[node name="Map" type="Node3D" unique_id=645688173]
+
+[node name="CityMap" type="Node3D" parent="." unique_id=1490860690]
+script = ExtResource("1_node")
+Network = ExtResource("2_network")
+LocationRegistry = ExtResource("25_locations")
+
+[node name="CustomBuildingOutlines" type="Node3D" parent="CityMap" unique_id=362198650]
+process_priority = 100
+script = ExtResource("28_outlines")
+
+[node name="Ground" type="MeshInstance3D" parent="CityMap" unique_id=1988098667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Buildings" type="Node3D" parent="CityMap" unique_id=1733205871]
+script = ExtResource("21_buildings")
+Settings = ExtResource("22_buildings")
+
+[node name="Blocks" type="Node3D" parent="CityMap/Buildings" unique_id=1423744743]
+script = ExtResource("24_blocks")
+Material = SubResource("ShaderMaterial_hologram")
+
+[node name="GameMap" type="Node3D" parent="CityMap" unique_id=1241309745]
+script = ExtResource("3_game")
+
+[node name="Tower" parent="CityMap" unique_id=545761686 instance=ExtResource("27_tower")]
+transform = Transform3D(-0.19334981, 0, -0.9811299, 0, 1, 0, 0.9811299, 0, -0.19334981, -1.6523193, 0.003141, 0.77915037)
+Location = ExtResource("29_tower_location")
+Material = SubResource("ShaderMaterial_pgiq5")
+
+[node name="Labs" parent="CityMap" unique_id=599503709 instance=ExtResource("27_tower")]
+transform = Transform3D(-0.091507, 0, 0.040329516, 0, 0.099999994, 0, -0.040329516, 0, -0.091507, 1.5813061, 0.0031412384, -2.663146)
+Location = ExtResource("13_upi8y")
+Model = ExtResource("14_eboru")
+Material = SubResource("ShaderMaterial_dmj55")
+
+[node name="Hospital" parent="CityMap" unique_id=2119945206 instance=ExtResource("27_tower")]
+transform = Transform3D(-0.091507, 0, 0.040329516, 0, 0.099999994, 0, -0.040329516, 0, -0.091507, -0.091988504, 0.0031412384, 2.8575993)
+Location = ExtResource("15_kyvyy")
+Model = ExtResource("16_6m66d")
+Material = SubResource("ShaderMaterial_gldwy")
+
+[node name="Gardens" parent="CityMap" unique_id=1053960838 instance=ExtResource("27_tower")]
+transform = Transform3D(-0.091507, 0, 0.040329516, 0, 0.099999994, 0, -0.040329516, 0, -0.091507, 0.65794015, 0.0031412384, -1.7564702)
+Location = ExtResource("17_ptsrj")
+Model = ExtResource("18_y3fbi")
+Material = SubResource("ShaderMaterial_5yedl")
+
+[node name="Roads" type="Node3D" parent="CityMap" unique_id=631674384]
+script = ExtResource("4_lines")
+Width = 0.04
+
+[node name="Route" type="Node3D" parent="CityMap" unique_id=997085492]
+script = ExtResource("24_route")
+Color = Color(1, 0.15, 0.75, 1)
+Energy = 3.0
+Width = 0.07
+Lift = 0.03
+
+[node name="Journey" type="Node3D" parent="CityMap" unique_id=1820463517]
+script = ExtResource("4_lines")
+Color = Color(1, 0.15, 0.75, 1)
+Energy = 3.0
+Width = 0.07
+Lift = 0.03
+FadeOut = 0.6
+
+[node name="Markers" type="Node3D" parent="CityMap" unique_id=1368408270]
+script = ExtResource("5_markers")
+Marker = ExtResource("6_marker")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=575565025]
+transform = Transform3D(0.7899141, -0.5036931, 0.34975582, 0, 0.5703617, 0.82139367, -0.61321765, -0.6488304, 0.4505367, 1.9870541, 3.7129235, 3.7702)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=609122739]
+transform = Transform3D(-0.37535074, 0.92688286, 0, -0.92688286, -0.37535074, 0, 0, 0, 1, -2.7027588, 2.8192139, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=264498984]
+environment = SubResource("Environment_neon")
+
+[node name="Story" type="Node" parent="." unique_id=1269080640]
+script = ExtResource("8_story")
+StoryPath = "res://content/stories/story/story.json"
+PlaysImportedStory = true
+
+[node name="ItemStory" type="Node" parent="." unique_id=363297361]
+script = ExtResource("9_items")
+
+[node name="CharacterStory" type="Node" parent="." unique_id=854514401]
+script = ExtResource("10_characters")
+Day = ExtResource("14_day")
+
+[node name="LocationStory" type="Node" parent="." unique_id=1734480166]
+script = ExtResource("11_locations")
+
+[node name="TimeStory" type="Node" parent="." unique_id=1396606778]
+script = ExtResource("12_time")
+
+[node name="ClockStory" type="Node" parent="." unique_id=2136030337]
+script = ExtResource("13_clock")
+Day = ExtResource("14_day")
+
+[node name="StageStory" type="Node" parent="." unique_id=1918273645]
+script = ExtResource("13_stage")
+
+[node name="Presenter" type="Node" parent="." unique_id=1574886442]
+script = ExtResource("15_presenter")
+
+[node name="Bark" type="AudioStreamPlayer" parent="." unique_id=1406623195]
+bus = &"Voice"
+script = ExtResource("30_bark")
+CharacterRegistry = ExtResource("7_characters")
+
+[node name="Mission" type="Node" parent="." unique_id=1093540284]
+script = ExtResource("26_mission")
+
+[node name="Conversation" type="Node" parent="." unique_id=1730392851]
+script = ExtResource("31_conversation")
+
+[node name="Advance" type="Node" parent="." unique_id=1457306218]
+script = ExtResource("41_advance")
+
+[node name="DebugSkip" type="Node" parent="." unique_id=1246615132]
+script = ExtResource("43_debug_skip")
+
+[node name="TextOptions" type="Node" parent="." unique_id=365897673]
+script = ExtResource("42_text_options")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1243314658]
+
+[node name="Cast" type="Container" parent="UI" unique_id=2117458873]
+visible = false
+anchors_preset = -1
+anchor_right = 0.6
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("20_cast")
+CharacterRegistry = ExtResource("7_characters")
+Entry = ExtResource("20_cast_member")
+
+[node name="OptionList" type="VBoxContainer" parent="UI" unique_id=1588340271]
+offset_left = 18.0
+offset_top = 104.0
+offset_right = 300.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+script = ExtResource("32_options")
+Conversation = ExtResource("33_conversation_row")
+Mission = ExtResource("34_mission_row")
+
+[node name="DialogPanel" type="PanelContainer" parent="UI" unique_id=1365305332]
+visible = false
+anchors_preset = -1
+anchor_left = 0.6
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("16_theme")
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
+
+[node name="Scroll" type="ScrollContainer" parent="UI/DialogPanel" unique_id=771122371]
+layout_mode = 2
+horizontal_scroll_mode = 0
+script = ExtResource("17_scroll")
+
+[node name="Margin" type="MarginContainer" parent="UI/DialogPanel/Scroll" unique_id=743854888]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 48
+
+[node name="Column" type="VBoxContainer" parent="UI/DialogPanel/Scroll/Margin" unique_id=649841936]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("18_column")
+RevealShader = ExtResource("19_reveal")
+
+[node name="Screens" type="CanvasLayer" parent="." unique_id=2033348451]
+layer = 2
+
+[node name="ChapterScreen" parent="Screens" unique_id=871944656 instance=ExtResource("35_chapter_screen")]
+Characters = Array[ExtResource("48_h3v6g")]([])
+
+[node name="PowerShiftScreen" parent="Screens" unique_id=266588364 instance=ExtResource("36_power_shift_screen")]
+
+[node name="CreditsScreen" parent="Screens" unique_id=1739204581 instance=ExtResource("37_credits_screen")]
+
+[node name="Music" type="Node" parent="." unique_id=1278983557]
+script = ExtResource("90_music_cue")
+Id = "map"
+Stream = ExtResource("40_2c1wc")
+
+[node name="LocationMusic" parent="." unique_id=1835120467 instance=ExtResource("100_location_music")]
+
+[node name="PauseMenu" parent="." unique_id=1394319260 instance=ExtResource("99_pause_menu")]
+
+[connection signal="NetworkLoaded" from="CityMap" to="CityMap/Buildings" method="OnNetworkLoaded"]
+[connection signal="NetworkLoaded" from="CityMap" to="CityMap/GameMap" method="OnNetworkLoaded"]
+[connection signal="NetworkPreviewed" from="CityMap" to="CityMap/Buildings" method="OnNetworkPreviewed"]
+[connection signal="BlocksChanged" from="CityMap/Buildings" to="CityMap/Buildings/Blocks" method="OnBlocks"]
+[connection signal="JourneyChanged" from="CityMap/GameMap" to="CityMap/Journey" method="ShowSegments"]
+[connection signal="LocationsPlaced" from="CityMap/GameMap" to="CityMap/Markers" method="OnLocationsPlaced"]
+[connection signal="RoadsChanged" from="CityMap/GameMap" to="CityMap/Roads" method="ShowSegments"]
+[connection signal="RouteChanged" from="CityMap/GameMap" to="CityMap/Route" method="ShowSegments"]
+[connection signal="FootprintChanged" from="CityMap/Tower" to="CityMap/Buildings" method="OnCustomBuildingChanged"]
+[connection signal="RenderChanged" from="CityMap/Tower" to="CityMap/CustomBuildingOutlines" method="OnRenderChanged"]
+[connection signal="FootprintChanged" from="CityMap/Labs" to="CityMap/Buildings" method="OnCustomBuildingChanged"]
+[connection signal="RenderChanged" from="CityMap/Labs" to="CityMap/CustomBuildingOutlines" method="OnRenderChanged"]
+[connection signal="FootprintChanged" from="CityMap/Hospital" to="CityMap/Buildings" method="OnCustomBuildingChanged"]
+[connection signal="RenderChanged" from="CityMap/Hospital" to="CityMap/CustomBuildingOutlines" method="OnRenderChanged"]
+[connection signal="FootprintChanged" from="CityMap/Gardens" to="CityMap/Buildings" method="OnCustomBuildingChanged"]
+[connection signal="RenderChanged" from="CityMap/Gardens" to="CityMap/CustomBuildingOutlines" method="OnRenderChanged"]
+[connection signal="ListedOptionsChanged" from="CityMap/Markers" to="UI/OptionList" method="ShowOptions"]
+[connection signal="OptionHovered" from="CityMap/Markers" to="CityMap/GameMap" method="OnOptionHovered"]
+[connection signal="OptionUnhovered" from="CityMap/Markers" to="CityMap/GameMap" method="OnOptionUnhovered"]
+[connection signal="ActiveChanged" from="Presenter" to="Advance" method="SetActive"]
+[connection signal="ActiveChanged" from="Presenter" to="DebugSkip" method="SetActive"]
+[connection signal="ActiveChanged" from="Presenter" to="UI/Cast" method="set_visible"]
+[connection signal="ActiveChanged" from="Presenter" to="UI/DialogPanel" method="set_visible"]
+[connection signal="BarkRequested" from="Presenter" to="Bark" method="OnBarkRequested"]
+[connection signal="CastChanged" from="Presenter" to="UI/Cast" method="ShowCast"]
+[connection signal="ChoicesShown" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="ShowChoices"]
+[connection signal="DialogueStarted" from="Presenter" to="Bark" method="OnDialogueStarted"]
+[connection signal="DialogueStarted" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="Clear"]
+[connection signal="Ended" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="ShowEnd"]
+[connection signal="Failed" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="ShowFailure"]
+[connection signal="HandOffShown" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="ShowHandOff"]
+[connection signal="LineShown" from="Presenter" to="UI/DialogPanel/Scroll/Margin/Column" method="ShowLine"]
+[connection signal="FastForwardChanged" from="Advance" to="UI/DialogPanel/Scroll/Margin/Column" method="SetFastForward"]
+[connection signal="Hurried" from="Advance" to="UI/DialogPanel/Scroll/Margin/Column" method="Hurry"]
+[connection signal="SkipRequested" from="DebugSkip" to="UI/DialogPanel/Scroll/Margin/Column" method="SkipToMap"]
+[connection signal="TextSpeedChanged" from="TextOptions" to="UI/DialogPanel/Scroll/Margin/Column" method="SetTextSpeed"]
+[connection signal="OptionHovered" from="UI/OptionList" to="CityMap/Markers" method="OnOptionHovered"]
+[connection signal="OptionPressed" from="UI/OptionList" to="CityMap/Markers" method="OnOptionPressed"]
+[connection signal="OptionUnhovered" from="UI/OptionList" to="CityMap/Markers" method="OnOptionUnhovered"]
+[connection signal="gui_input" from="UI/DialogPanel" to="Advance" method="OnGuiInput"]
+[connection signal="ChoicePicked" from="UI/DialogPanel/Scroll/Margin/Column" to="Presenter" method="OnChoicePicked"]
+[connection signal="ContentGrew" from="UI/DialogPanel/Scroll/Margin/Column" to="UI/DialogPanel/Scroll" method="OnContentGrew"]
+[connection signal="EndPressed" from="UI/DialogPanel/Scroll/Margin/Column" to="Screens/CreditsScreen" method="Open"]
+[connection signal="HandedOff" from="UI/DialogPanel/Scroll/Margin/Column" to="Presenter" method="OnHandedOff"]
+[connection signal="LineRevealed" from="UI/DialogPanel/Scroll/Margin/Column" to="Presenter" method="OnLineRevealed"]

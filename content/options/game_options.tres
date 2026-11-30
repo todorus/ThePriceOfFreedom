@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GameOptionsResource" format=3 uid="uid://c7gameoptsdef"]
+
+[ext_resource type="Script" uid="uid://dqior5rvwsgam" path="res://src/options/authoring/GameOptionsResource.cs" id="1_options"]
+
+[resource]
+script = ExtResource("1_options")
+RevealSpeed = 90.0
+FastForwardSpeed = 720.0
+MusicVolume = 0.7
+VoiceVolume = 1.0
+EngineVolume = 1.0

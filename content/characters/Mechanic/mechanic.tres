@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://2nnxaa1b4nt0"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_wbv5b"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="3_lljhn"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="4_nuyaq"]
+[ext_resource type="Resource" uid="uid://7741aynrehk8" path="res://content/locations/Garage.tres" id="5_wbv5b"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="6_olr31"]
+[ext_resource type="Texture2D" uid="uid://cqfk8mn5xta5d" path="res://content/characters/Mechanic/mechanic.png" id="39_f0io1"]
+[ext_resource type="Resource" uid="uid://cjnqbxydyhu4o" path="res://content/characters/Mechanic/barks/backstabbing_bastards.tres" id="bark_backstabbing_bastards"]
+[ext_resource type="Resource" uid="uid://bsj1wgxfqtk43" path="res://content/characters/Mechanic/barks/better_that_way.tres" id="bark_better_that_way"]
+[ext_resource type="Resource" uid="uid://djxn7al3invst" path="res://content/characters/Mechanic/barks/bye_kid.tres" id="bark_bye_kid"]
+[ext_resource type="Resource" uid="uid://m750psxks5oq" path="res://content/characters/Mechanic/barks/didnt_sleep.tres" id="bark_didnt_sleep"]
+[ext_resource type="Resource" uid="uid://hf24068fbkm2" path="res://content/characters/Mechanic/barks/find_something.tres" id="bark_find_something"]
+[ext_resource type="Resource" uid="uid://dq8bxahyjls2h" path="res://content/characters/Mechanic/barks/gear_up.tres" id="bark_gear_up"]
+[ext_resource type="Resource" uid="uid://dkls80q8n66q" path="res://content/characters/Mechanic/barks/hardass.tres" id="bark_hardass"]
+[ext_resource type="Resource" uid="uid://cwjqwn17yvuej" path="res://content/characters/Mechanic/barks/hey_there_kid.tres" id="bark_hey_there_kid"]
+[ext_resource type="Resource" uid="uid://14giwsqn4dv1" path="res://content/characters/Mechanic/barks/hopes_up.tres" id="bark_hopes_up"]
+[ext_resource type="Resource" uid="uid://byppsyutp8vfd" path="res://content/characters/Mechanic/barks/how_many_credits.tres" id="bark_how_many_credits"]
+[ext_resource type="Resource" uid="uid://cph4yv6d1u1ab" path="res://content/characters/Mechanic/barks/how_much_this_time.tres" id="bark_how_much_this_time"]
+[ext_resource type="Resource" uid="uid://cbs58dh7diuic" path="res://content/characters/Mechanic/barks/install_them_myself.tres" id="bark_install_them_myself"]
+[ext_resource type="Resource" uid="uid://bttmmvojvdk3q" path="res://content/characters/Mechanic/barks/i_dont_know_red.tres" id="bark_i_dont_know_red"]
+[ext_resource type="Resource" uid="uid://b2txrj4nm3ceg" path="res://content/characters/Mechanic/barks/i_know.tres" id="bark_i_know"]
+[ext_resource type="Resource" uid="uid://jqsnd5pbhogb" path="res://content/characters/Mechanic/barks/knew_it.tres" id="bark_knew_it"]
+[ext_resource type="Resource" uid="uid://chi4f1o51pyi1" path="res://content/characters/Mechanic/barks/maxwell_commed.tres" id="bark_maxwell_commed"]
+[ext_resource type="Resource" uid="uid://dukf4c0ql35s5" path="res://content/characters/Mechanic/barks/messing_with_you.tres" id="bark_messing_with_you"]
+[ext_resource type="Resource" uid="uid://qgwsk56fj2dn" path="res://content/characters/Mechanic/barks/need_you_again.tres" id="bark_need_you_again"]
+[ext_resource type="Resource" uid="uid://bwq5imrhaf6yk" path="res://content/characters/Mechanic/barks/real_concerned.tres" id="bark_real_concerned"]
+[ext_resource type="Resource" uid="uid://bn0qmneo0tpnr" path="res://content/characters/Mechanic/barks/red_shout.tres" id="bark_red_shout"]
+[ext_resource type="Resource" uid="uid://c5agtbuvkp0ya" path="res://content/characters/Mechanic/barks/red_warning.tres" id="bark_red_warning"]
+[ext_resource type="Resource" uid="uid://cbp3l44ert6l" path="res://content/characters/Mechanic/barks/red_you_there.tres" id="bark_red_you_there"]
+[ext_resource type="Resource" uid="uid://cn4da7nnm11ct" path="res://content/characters/Mechanic/barks/related_to_the_job.tres" id="bark_related_to_the_job"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://cd668cmshel42" path="res://content/characters/Mechanic/barks/stay_out_of_it.tres" id="bark_stay_out_of_it"]
+[ext_resource type="Resource" uid="uid://mxmi8nttofh3" path="res://content/characters/Mechanic/barks/stay_safe.tres" id="bark_stay_safe"]
+[ext_resource type="Resource" uid="uid://dpjwt8meqaway" path="res://content/characters/Mechanic/barks/stubborn_enough.tres" id="bark_stubborn_enough"]
+[ext_resource type="Resource" uid="uid://c2gcm0n77x28d" path="res://content/characters/Mechanic/barks/take_a_break.tres" id="bark_take_a_break"]
+[ext_resource type="Resource" uid="uid://cbbfx3t0ue3yh" path="res://content/characters/Mechanic/barks/thanks_to_you.tres" id="bark_thanks_to_you"]
+[ext_resource type="Resource" uid="uid://codiu2lcifci0" path="res://content/characters/Mechanic/barks/thats_right.tres" id="bark_thats_right"]
+[ext_resource type="Resource" uid="uid://xm6oy5ln3qbr" path="res://content/characters/Mechanic/barks/thats_the_thing.tres" id="bark_thats_the_thing"]
+[ext_resource type="Resource" uid="uid://cfkjkif1fxsqj" path="res://content/characters/Mechanic/barks/that_was_you.tres" id="bark_that_was_you"]
+[ext_resource type="Resource" uid="uid://cr7yaks7evfpe" path="res://content/characters/Mechanic/barks/theres_the_red.tres" id="bark_theres_the_red"]
+[ext_resource type="Resource" uid="uid://d1gv56ek3ec35" path="res://content/characters/Mechanic/barks/upped_the_price.tres" id="bark_upped_the_price"]
+[ext_resource type="Resource" uid="uid://drsv66iwjolxb" path="res://content/characters/Mechanic/barks/what_is_it_red.tres" id="bark_what_is_it_red"]
+[ext_resource type="Resource" uid="uid://bjc8qwlt6rmce" path="res://content/characters/Mechanic/barks/wrench_please.tres" id="bark_wrench_please"]
+[ext_resource type="Resource" uid="uid://ymg7rg2h8k71" path="res://content/characters/Mechanic/barks/youre_alright.tres" id="bark_youre_alright"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("3_lljhn")
+Head = ExtResource("39_f0io1")
+Full = ExtResource("39_f0io1")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("6_olr31")
+Id = "mechanic"
+Name = "Mechanic"
+Representation = SubResource("Representation_full")
+Order = 5
+StartLocation = ExtResource("5_wbv5b")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_red_you_there"), ExtResource("bark_red_shout"), ExtResource("bark_red_warning"), ExtResource("bark_find_something"), ExtResource("bark_what_is_it_red"), ExtResource("bark_maxwell_commed"), ExtResource("bark_thats_right"), ExtResource("bark_messing_with_you"), ExtResource("bark_thats_the_thing"), ExtResource("bark_i_know"), ExtResource("bark_hopes_up"), ExtResource("bark_backstabbing_bastards"), ExtResource("bark_gear_up"), ExtResource("bark_how_many_credits"), ExtResource("bark_install_them_myself"), ExtResource("bark_wrench_please"), ExtResource("bark_real_concerned"), ExtResource("bark_hardass"), ExtResource("bark_knew_it"), ExtResource("bark_better_that_way"), ExtResource("bark_need_you_again"), ExtResource("bark_how_much_this_time"), ExtResource("bark_bye_kid"), ExtResource("bark_take_a_break"), ExtResource("bark_upped_the_price"), ExtResource("bark_didnt_sleep"), ExtResource("bark_related_to_the_job"), ExtResource("bark_stay_out_of_it"), ExtResource("bark_i_dont_know_red"), ExtResource("bark_stay_safe"), ExtResource("bark_hey_there_kid"), ExtResource("bark_youre_alright"), ExtResource("bark_that_was_you"), ExtResource("bark_thanks_to_you"), ExtResource("bark_stubborn_enough"), ExtResource("bark_theres_the_red")])

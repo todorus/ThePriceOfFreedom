@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://d2reporterchr"]
+
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="1_character"]
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_pqdpg"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="2_f0k0k"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://04xp41o7mhln" path="res://content/characters/_general/barks/alrighty_then.tres" id="bark_alrighty_then"]
+[ext_resource type="Resource" uid="uid://cist2ahbyas23" path="res://content/characters/_general/barks/another_time.tres" id="bark_another_time"]
+[ext_resource type="Resource" uid="uid://b4kxwj3a7v20" path="res://content/characters/_general/barks/bye.tres" id="bark_bye"]
+[ext_resource type="Resource" uid="uid://baxv4rm4t27fx" path="res://content/characters/_general/barks/bye_bye.tres" id="bark_bye_bye"]
+[ext_resource type="Resource" uid="uid://dex4uo8jblmkb" path="res://content/characters/_general/barks/bye_bye_now.tres" id="bark_bye_bye_now"]
+[ext_resource type="Resource" uid="uid://cjnnxav7ooppx" path="res://content/characters/_general/barks/fair_well.tres" id="bark_fair_well"]
+[ext_resource type="Resource" uid="uid://5lubcutjd2cu" path="res://content/characters/_general/barks/good_bye.tres" id="bark_good_bye"]
+[ext_resource type="Resource" uid="uid://c70vn0tl6sawn" path="res://content/characters/_general/barks/hello.tres" id="bark_hello"]
+[ext_resource type="Resource" uid="uid://cu8kuoaj1vxm7" path="res://content/characters/_general/barks/hey.tres" id="bark_hey"]
+[ext_resource type="Resource" uid="uid://cdwpb6qsxo44k" path="res://content/characters/_general/barks/hi.tres" id="bark_hi"]
+[ext_resource type="Resource" uid="uid://bn2u1l8fxqdka" path="res://content/characters/_general/barks/hiyah.tres" id="bark_hiyah"]
+[ext_resource type="Resource" uid="uid://c1fyi0ad1p2d6" path="res://content/characters/_general/barks/howdy.tres" id="bark_howdy"]
+[ext_resource type="Resource" uid="uid://cdxqbnsnev5vp" path="res://content/characters/_general/barks/is_that_so.tres" id="bark_is_that_so"]
+[ext_resource type="Resource" uid="uid://bxefi1g7e1pnu" path="res://content/characters/_general/barks/no.tres" id="bark_no"]
+[ext_resource type="Resource" uid="uid://byjfwb5hhu067" path="res://content/characters/_general/barks/thank_you.tres" id="bark_thank_you"]
+[ext_resource type="Resource" uid="uid://bi11fddahhxns" path="res://content/characters/_general/barks/thanks.tres" id="bark_thanks"]
+[ext_resource type="Resource" uid="uid://dtybwcb7yi4tj" path="res://content/characters/_general/barks/what_should_i_do.tres" id="bark_what_should_i_do"]
+[ext_resource type="Resource" uid="uid://wxxsmrix1ivc" path="res://content/characters/_general/barks/what_to_do.tres" id="bark_what_to_do"]
+[ext_resource type="Resource" uid="uid://dqvbwudnu783f" path="res://content/characters/_general/barks/when_we_next_meet.tres" id="bark_when_we_next_meet"]
+
+[resource]
+script = ExtResource("1_character")
+Id = "reporter"
+Name = "Reporter"
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_alrighty_then"), ExtResource("bark_another_time"), ExtResource("bark_bye"), ExtResource("bark_bye_bye"), ExtResource("bark_bye_bye_now"), ExtResource("bark_fair_well"), ExtResource("bark_good_bye"), ExtResource("bark_hello"), ExtResource("bark_hey"), ExtResource("bark_hi"), ExtResource("bark_hiyah"), ExtResource("bark_howdy"), ExtResource("bark_is_that_so"), ExtResource("bark_no"), ExtResource("bark_thank_you"), ExtResource("bark_thanks"), ExtResource("bark_what_should_i_do"), ExtResource("bark_what_to_do"), ExtResource("bark_when_we_next_meet")])
+metadata/_custom_type_script = "uid://ci5knovqqo0rv"

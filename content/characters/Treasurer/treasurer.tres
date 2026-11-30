@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://b7tpwkjy7bu2c"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_15am7"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="3_i13q6"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="4_wrqt3"]
+[ext_resource type="Resource" uid="uid://bt6ljn5lou7pv" path="res://content/locations/HighGarden.tres" id="5_815wq"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="6_tk4mg"]
+[ext_resource type="Texture2D" uid="uid://bvg82t2733478" path="res://content/characters/Treasurer/treasurer.png" id="42_c4gls"]
+[ext_resource type="Resource" uid="uid://crgubv0xkjtq1" path="res://content/characters/Treasurer/barks/analyse_it_where.tres" id="bark_analyse_it_where"]
+[ext_resource type="Resource" uid="uid://b8fvgqytax6g3" path="res://content/characters/Treasurer/barks/and_more.tres" id="bark_and_more"]
+[ext_resource type="Resource" uid="uid://blp46qx1gb6kv" path="res://content/characters/Treasurer/barks/at_what_cost.tres" id="bark_at_what_cost"]
+[ext_resource type="Resource" uid="uid://ke2s838xx2p7" path="res://content/characters/Treasurer/barks/a_murder.tres" id="bark_a_murder"]
+[ext_resource type="Resource" uid="uid://db1drvgqwvgca" path="res://content/characters/Treasurer/barks/be_grateful.tres" id="bark_be_grateful"]
+[ext_resource type="Resource" uid="uid://b7axkkeg2nrxc" path="res://content/characters/Treasurer/barks/cost_of_cover_up.tres" id="bark_cost_of_cover_up"]
+[ext_resource type="Resource" uid="uid://bivwlfdv8u5hw" path="res://content/characters/Treasurer/barks/deal_with_it_myself.tres" id="bark_deal_with_it_myself"]
+[ext_resource type="Resource" uid="uid://5twicqisdq4d" path="res://content/characters/Treasurer/barks/ecosystem.tres" id="bark_ecosystem"]
+[ext_resource type="Resource" uid="uid://c4717ablb5h8b" path="res://content/characters/Treasurer/barks/enough_questions.tres" id="bark_enough_questions"]
+[ext_resource type="Resource" uid="uid://dl5qdx7aiq1fv" path="res://content/characters/Treasurer/barks/far_precedes_you.tres" id="bark_far_precedes_you"]
+[ext_resource type="Resource" uid="uid://c05vkvdnmvblr" path="res://content/characters/Treasurer/barks/fragile_order.tres" id="bark_fragile_order"]
+[ext_resource type="Resource" uid="uid://bkn5hhaman7pw" path="res://content/characters/Treasurer/barks/get_out.tres" id="bark_get_out"]
+[ext_resource type="Resource" uid="uid://t6084kn0nq88" path="res://content/characters/Treasurer/barks/good_job.tres" id="bark_good_job"]
+[ext_resource type="Resource" uid="uid://6jbi4fxbem13" path="res://content/characters/Treasurer/barks/good_morning.tres" id="bark_good_morning"]
+[ext_resource type="Resource" uid="uid://bde00rnj2br2s" path="res://content/characters/Treasurer/barks/head_where_it_belongs.tres" id="bark_head_where_it_belongs"]
+[ext_resource type="Resource" uid="uid://cvjow8hx4pdje" path="res://content/characters/Treasurer/barks/how_do_you_say_it.tres" id="bark_how_do_you_say_it"]
+[ext_resource type="Resource" uid="uid://bow6bd6n323ty" path="res://content/characters/Treasurer/barks/im_sure_you_understand.tres" id="bark_im_sure_you_understand"]
+[ext_resource type="Resource" uid="uid://rn43sns3apbt" path="res://content/characters/Treasurer/barks/i_assume.tres" id="bark_i_assume"]
+[ext_resource type="Resource" uid="uid://bdehvknq8fwvq" path="res://content/characters/Treasurer/barks/i_beg_your_pardon.tres" id="bark_i_beg_your_pardon"]
+[ext_resource type="Resource" uid="uid://vwttu3eo5c26" path="res://content/characters/Treasurer/barks/i_truly_hope_so.tres" id="bark_i_truly_hope_so"]
+[ext_resource type="Resource" uid="uid://cntmu1n70x7ds" path="res://content/characters/Treasurer/barks/i_trust.tres" id="bark_i_trust"]
+[ext_resource type="Resource" uid="uid://butw7qmce3eca" path="res://content/characters/Treasurer/barks/keep_a_city_afloat.tres" id="bark_keep_a_city_afloat"]
+[ext_resource type="Resource" uid="uid://bgh06exkov8pj" path="res://content/characters/Treasurer/barks/keep_out_of_it.tres" id="bark_keep_out_of_it"]
+[ext_resource type="Resource" uid="uid://dspjl0dby41jj" path="res://content/characters/Treasurer/barks/nature_take_its_course.tres" id="bark_nature_take_its_course"]
+[ext_resource type="Resource" uid="uid://6qs1qgpjxupt" path="res://content/characters/Treasurer/barks/not_even_born.tres" id="bark_not_even_born"]
+[ext_resource type="Resource" uid="uid://ds07h17a7fsxw" path="res://content/characters/Treasurer/barks/not_how_world_operates.tres" id="bark_not_how_world_operates"]
+[ext_resource type="Resource" uid="uid://b0n1aq6ly3g86" path="res://content/characters/Treasurer/barks/now_listen.tres" id="bark_now_listen"]
+[ext_resource type="Resource" uid="uid://cu72q3chnm8ud" path="res://content/characters/Treasurer/barks/no_concern_of_yours.tres" id="bark_no_concern_of_yours"]
+[ext_resource type="Resource" uid="uid://cpehc7o77ovyj" path="res://content/characters/Treasurer/barks/no_reason.tres" id="bark_no_reason"]
+[ext_resource type="Resource" uid="uid://b5cxdxw1r2ugc" path="res://content/characters/Treasurer/barks/oh_please.tres" id="bark_oh_please"]
+[ext_resource type="Resource" uid="uid://baxhy35u1m6wl" path="res://content/characters/Treasurer/barks/precisely.tres" id="bark_precisely"]
+[ext_resource type="Resource" uid="uid://6tltq547qo78" path="res://content/characters/Treasurer/barks/public_relations.tres" id="bark_public_relations"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://dwvyse7o0rd1p" path="res://content/characters/Treasurer/barks/sunk_enough.tres" id="bark_sunk_enough"]
+[ext_resource type="Resource" uid="uid://hxridcdq21bd" path="res://content/characters/Treasurer/barks/thank_you_however.tres" id="bark_thank_you_however"]
+[ext_resource type="Resource" uid="uid://b4rqsqpsfmtpk" path="res://content/characters/Treasurer/barks/that_child.tres" id="bark_that_child"]
+[ext_resource type="Resource" uid="uid://cgsmk4r5pabwv" path="res://content/characters/Treasurer/barks/tremendous_waste.tres" id="bark_tremendous_waste"]
+[ext_resource type="Resource" uid="uid://t5oroegft0g1" path="res://content/characters/Treasurer/barks/were_you_not_informed.tres" id="bark_were_you_not_informed"]
+[ext_resource type="Resource" uid="uid://cb4s0yufb1fli" path="res://content/characters/Treasurer/barks/where_did_you_get_this.tres" id="bark_where_did_you_get_this"]
+[ext_resource type="Resource" uid="uid://5n6kjyla38x6" path="res://content/characters/Treasurer/barks/yes_yes_welcome.tres" id="bark_yes_yes_welcome"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("3_i13q6")
+Head = ExtResource("42_c4gls")
+Full = ExtResource("42_c4gls")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("6_tk4mg")
+Id = "treasurer"
+Name = "Treasurer"
+Representation = SubResource("Representation_full")
+Order = 2
+StartLocation = ExtResource("5_815wq")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_cost_of_cover_up"), ExtResource("bark_sunk_enough"), ExtResource("bark_at_what_cost"), ExtResource("bark_not_how_world_operates"), ExtResource("bark_good_morning"), ExtResource("bark_yes_yes_welcome"), ExtResource("bark_thank_you_however"), ExtResource("bark_i_trust"), ExtResource("bark_im_sure_you_understand"), ExtResource("bark_were_you_not_informed"), ExtResource("bark_be_grateful"), ExtResource("bark_a_murder"), ExtResource("bark_no_reason"), ExtResource("bark_nature_take_its_course"), ExtResource("bark_ecosystem"), ExtResource("bark_no_concern_of_yours"), ExtResource("bark_far_precedes_you"), ExtResource("bark_and_more"), ExtResource("bark_good_job"), ExtResource("bark_how_do_you_say_it"), ExtResource("bark_precisely"), ExtResource("bark_i_beg_your_pardon"), ExtResource("bark_keep_a_city_afloat"), ExtResource("bark_analyse_it_where"), ExtResource("bark_tremendous_waste"), ExtResource("bark_that_child"), ExtResource("bark_now_listen"), ExtResource("bark_head_where_it_belongs"), ExtResource("bark_enough_questions"), ExtResource("bark_where_did_you_get_this"), ExtResource("bark_i_assume"), ExtResource("bark_not_even_born"), ExtResource("bark_fragile_order"), ExtResource("bark_i_truly_hope_so"), ExtResource("bark_get_out"), ExtResource("bark_public_relations"), ExtResource("bark_keep_out_of_it"), ExtResource("bark_deal_with_it_myself"), ExtResource("bark_oh_please")])

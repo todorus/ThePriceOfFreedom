@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bh40bvc1bx47u"]
+
+[ext_resource type="Script" uid="uid://bh4y25kivtiau" path="res://src/dialog/nodes/DialogCastEntryNode.cs" id="1_entry"]
+
+[node name="CastMember" type="Control" unique_id=1794655532]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_entry")
+EnterFade = 0.1
+
+[node name="Fit" type="AspectRatioContainer" parent="." unique_id=1517163128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment_vertical = 2
+
+[node name="Sprite" type="TextureRect" parent="Fit" unique_id=929460620]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[connection signal="AspectChanged" from="." to="Fit" method="set_ratio"]
+[connection signal="SpriteChanged" from="." to="Fit/Sprite" method="set_texture"]

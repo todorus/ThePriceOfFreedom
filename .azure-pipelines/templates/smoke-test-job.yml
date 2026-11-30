@@ -1,0 +1,44 @@
+# Smoke tests the release artifacts: once per platform, in parallel, each on its own agent image, it downloads the
+# zip the Build stage published (the same file the Upload stage releases), unpacks it, and starts the game in it to
+# check it gets to the start menu and carries this run's build number (run-export-smoke-test.ps1).
+#
+# platforms is the same map as for godot-export-job.yml; this job reads imageName, artifactName and exportFile.
+parameters:
+  - name: platforms
+    type: object
+
+jobs:
+  - job: SmokeTest
+    displayName: Smoke test
+    timeoutInMinutes: 30
+    strategy:
+      matrix: ${{ parameters.platforms }}
+    pool:
+      vmImage: $(imageName)
+    steps:
+      # Only the scripts are needed: no LFS files.
+      - checkout: self
+        fetchDepth: 1
+        lfs: false
+
+      - task: DownloadPipelineArtifact@2
+        displayName: Download $(artifactName)
+        inputs:
+          buildType: current
+          artifactName: $(artifactName)
+          targetPath: $(Pipeline.Workspace)/$(artifactName)
+
+      - pwsh: |
+          $zip = Join-Path '$(Pipeline.Workspace)/$(artifactName)' '$(artifactName).zip'
+          if (-not (Test-Path $zip)) { throw "The artifact $(artifactName) holds no $(artifactName).zip." }
+          $out = Join-Path $env:AGENT_TEMPDIRECTORY '$(artifactName)'
+          if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+          Expand-Archive -Path $zip -DestinationPath $out
+          Get-ChildItem -Recurse $out | ForEach-Object { Write-Host $_.FullName.Substring($out.Length) }
+        displayName: Unpack $(artifactName).zip
+
+      - pwsh: >
+          & '$(Build.SourcesDirectory)/.azure-pipelines/scripts/run-export-smoke-test.ps1'
+          -Binary '$(Agent.TempDirectory)/$(artifactName)/$(exportFile)'
+          -BuildNumber '$(Build.BuildNumber)'
+        displayName: Smoke test $(artifactName)

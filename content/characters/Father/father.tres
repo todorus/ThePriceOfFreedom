@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://cd8erm5m62gtl"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_dl1hh"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="3_tiaq5"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="4_7ivfi"]
+[ext_resource type="Resource" uid="uid://ueokjgpc215b" path="res://content/locations/KinashiTower.tres" id="5_ggmxm"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="6_udxeq"]
+[ext_resource type="Texture2D" uid="uid://cak6lhugga63b" path="res://content/characters/Father/father.png" id="9_e5wfy"]
+[ext_resource type="Resource" uid="uid://llwbb36f2tbx" path="res://content/characters/Father/barks/anguished_cry.tres" id="bark_anguished_cry"]
+[ext_resource type="Resource" uid="uid://c6d2hc2bw6eg5" path="res://content/characters/Father/barks/faint_wheeze.tres" id="bark_faint_wheeze"]
+[ext_resource type="Resource" uid="uid://but0wxn437mq6" path="res://content/characters/Father/barks/guttural_wheeze.tres" id="bark_guttural_wheeze"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://d08volgl4lnrx" path="res://content/characters/Father/barks/strained_groan.tres" id="bark_strained_groan"]
+[ext_resource type="Resource" uid="uid://bglcvls208vv3" path="res://content/characters/Father/barks/tearful_breath.tres" id="bark_tearful_breath"]
+[ext_resource type="Resource" uid="uid://b7le28bb6rd62" path="res://content/characters/Father/barks/trying_to_speak.tres" id="bark_trying_to_speak"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("3_tiaq5")
+Head = ExtResource("9_e5wfy")
+Full = ExtResource("9_e5wfy")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("6_udxeq")
+Id = "father"
+Name = "Father"
+Representation = SubResource("Representation_full")
+Order = 5
+StartLocation = ExtResource("5_ggmxm")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_faint_wheeze"), ExtResource("bark_guttural_wheeze"), ExtResource("bark_strained_groan"), ExtResource("bark_trying_to_speak"), ExtResource("bark_anguished_cry"), ExtResource("bark_tearful_breath")])

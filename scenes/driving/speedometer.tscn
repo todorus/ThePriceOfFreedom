@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c8speedometr"]
+
+[ext_resource type="Script" uid="uid://ceolxqbslug28" path="res://src/driving/nodes/SpeedometerNode.cs" id="1_speedometer"]
+[ext_resource type="Theme" uid="uid://nfkm7iyj2qff" path="res://content/ui/driving_theme.tres" id="2_8hr10"]
+[ext_resource type="Script" uid="uid://cxosfshe7it54" path="res://addons/blipsblops/util/MirroredPlacementNode.cs" id="3_mirror"]
+
+[node name="Speedometer" type="CanvasLayer" unique_id=413901359]
+script = ExtResource("1_speedometer")
+
+[node name="Speed" type="HBoxContainer" parent="." unique_id=1362311798]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -88.0
+offset_right = 352.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme = ExtResource("2_8hr10")
+theme_override_constants/separation = 8
+script = ExtResource("3_mirror")
+
+[node name="Value" type="Label" parent="Speed" unique_id=1740263915]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Unit" type="Label" parent="Speed" unique_id=286554871]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+vertical_alignment = 2
+
+[connection signal="ValueChanged" from="." to="Speed/Value" method="set_text"]
+[connection signal="UnitChanged" from="." to="Speed/Unit" method="set_text"]
+[connection signal="MirroredChanged" from="." to="Speed" method="OnMirroredChanged"]

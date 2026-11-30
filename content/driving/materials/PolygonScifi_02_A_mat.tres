@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://i1ufq50wyta1"]
+
+[ext_resource type="Texture2D" uid="uid://dvyah4g58ovjn" path="res://Assets/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_02_A.png" id="1_spj30"]
+[ext_resource type="Texture2D" uid="uid://dem0jih8uymy2" path="res://Assets/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_02_Emissive.png" id="2_t1bic"]
+[ext_resource type="Texture2D" uid="uid://ch4n5gykr34qa" path="res://Assets/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png" id="3_ribsi"]
+
+[resource]
+resource_name = "PolygonScifi_02_A_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_spj30")
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2_t1bic")
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("3_ribsi")
+uv1_scale = Vector3(1, 1, 0)

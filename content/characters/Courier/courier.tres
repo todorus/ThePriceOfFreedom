@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="CharacterResource" format=3 uid="uid://b4courierchr"]
+
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="1_character"]
+[ext_resource type="Script" uid="uid://bu03xgo7s70kl" path="res://src/characters/authoring/CharacterRepresentationResource.cs" id="1_representation"]
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_u7lle"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="2_7e1w5"]
+[ext_resource type="Resource" uid="uid://7741aynrehk8" path="res://content/locations/Garage.tres" id="2_start"]
+[ext_resource type="Texture2D" uid="uid://dr6a1d8tm3hom" path="res://content/characters/Courier/courier.png" id="43_equxd"]
+[ext_resource type="Resource" uid="uid://coko2i1ypks5o" path="res://content/characters/Courier/barks/all_that_for_what.tres" id="bark_all_that_for_what"]
+[ext_resource type="Resource" uid="uid://dsjx6fqc5cww6" path="res://content/characters/Courier/barks/cant_do_that.tres" id="bark_cant_do_that"]
+[ext_resource type="Resource" uid="uid://1785gtqckkpv" path="res://content/characters/Courier/barks/corpos.tres" id="bark_corpos"]
+[ext_resource type="Resource" uid="uid://bbngaorftujp2" path="res://content/characters/Courier/barks/damon.tres" id="bark_damon"]
+[ext_resource type="Resource" uid="uid://do4nb52yfxp1r" path="res://content/characters/Courier/barks/delivery_for_you.tres" id="bark_delivery_for_you"]
+[ext_resource type="Resource" uid="uid://cvk84nvrhxnip" path="res://content/characters/Courier/barks/dont_be_a_sap.tres" id="bark_dont_be_a_sap"]
+[ext_resource type="Resource" uid="uid://c1kvrpyk5qbcs" path="res://content/characters/Courier/barks/dont_know_about_this.tres" id="bark_dont_know_about_this"]
+[ext_resource type="Resource" uid="uid://dvi4f4b3l8ywr" path="res://content/characters/Courier/barks/dont_mess_with_me.tres" id="bark_dont_mess_with_me"]
+[ext_resource type="Resource" uid="uid://disuvd4lw188p" path="res://content/characters/Courier/barks/got_it.tres" id="bark_got_it"]
+[ext_resource type="Resource" uid="uid://wl11c18l4s18" path="res://content/characters/Courier/barks/here_for_the_job.tres" id="bark_here_for_the_job"]
+[ext_resource type="Resource" uid="uid://cuulgowxd048h" path="res://content/characters/Courier/barks/hey_there.tres" id="bark_hey_there"]
+[ext_resource type="Resource" uid="uid://ch5pmn0sxuqmr" path="res://content/characters/Courier/barks/huh.tres" id="bark_huh"]
+[ext_resource type="Resource" uid="uid://drgrm30a367jk" path="res://content/characters/Courier/barks/if_thats_all.tres" id="bark_if_thats_all"]
+[ext_resource type="Resource" uid="uid://jwex1n74e562" path="res://content/characters/Courier/barks/i_promise.tres" id="bark_i_promise"]
+[ext_resource type="Resource" uid="uid://bumsf57c5k1w1" path="res://content/characters/Courier/barks/i_want_answers.tres" id="bark_i_want_answers"]
+[ext_resource type="Resource" uid="uid://bd0wdc4o1mq1t" path="res://content/characters/Courier/barks/just_questions.tres" id="bark_just_questions"]
+[ext_resource type="Resource" uid="uid://c8b4fut56jus5" path="res://content/characters/Courier/barks/kinashi.tres" id="bark_kinashi"]
+[ext_resource type="Resource" uid="uid://b4p48m1qnrou8" path="res://content/characters/Courier/barks/my_job.tres" id="bark_my_job"]
+[ext_resource type="Resource" uid="uid://bl4okaoy51io1" path="res://content/characters/Courier/barks/nice_place.tres" id="bark_nice_place"]
+[ext_resource type="Resource" uid="uid://bmcupajophxoj" path="res://content/characters/Courier/barks/not_that_i_know_of.tres" id="bark_not_that_i_know_of"]
+[ext_resource type="Resource" uid="uid://qdkjlwvfxpru" path="res://content/characters/Courier/barks/no_better_than_them.tres" id="bark_no_better_than_them"]
+[ext_resource type="Resource" uid="uid://weuo3ogvmbgr" path="res://content/characters/Courier/barks/open_it.tres" id="bark_open_it"]
+[ext_resource type="Resource" uid="uid://bxhdhyohfngtv" path="res://content/characters/Courier/barks/people_needed_to_know.tres" id="bark_people_needed_to_know"]
+[ext_resource type="Resource" uid="uid://cs8p3pqkyeuyn" path="res://content/characters/Courier/barks/pleasure_doing_business.tres" id="bark_pleasure_doing_business"]
+[ext_resource type="Script" uid="uid://clnfiul66iqj5" path="res://src/characters/authoring/AudioBarkResource.cs" id="bark_script"]
+[ext_resource type="Resource" uid="uid://yq8ctjvtjmck" path="res://content/characters/Courier/barks/see_ya.tres" id="bark_see_ya"]
+[ext_resource type="Resource" uid="uid://cgtcfymhtg32o" path="res://content/characters/Courier/barks/short_on_time.tres" id="bark_short_on_time"]
+[ext_resource type="Resource" uid="uid://26c6iayvnnjc" path="res://content/characters/Courier/barks/sorry.tres" id="bark_sorry"]
+[ext_resource type="Resource" uid="uid://dsdtceqjqmdxf" path="res://content/characters/Courier/barks/so_it_is_true.tres" id="bark_so_it_is_true"]
+[ext_resource type="Resource" uid="uid://b84n1reukgcow" path="res://content/characters/Courier/barks/told_ya.tres" id="bark_told_ya"]
+[ext_resource type="Resource" uid="uid://1enif7fj20es" path="res://content/characters/Courier/barks/um_okay.tres" id="bark_um_okay"]
+[ext_resource type="Resource" uid="uid://by4b2a3qn8yjl" path="res://content/characters/Courier/barks/wait_what.tres" id="bark_wait_what"]
+[ext_resource type="Resource" uid="uid://cb3b1p8j5esjo" path="res://content/characters/Courier/barks/whats_so_wrong.tres" id="bark_whats_so_wrong"]
+[ext_resource type="Resource" uid="uid://b6ggwaugs6ka7" path="res://content/characters/Courier/barks/whats_the_deal.tres" id="bark_whats_the_deal"]
+[ext_resource type="Resource" uid="uid://cr1umo3g42fio" path="res://content/characters/Courier/barks/whats_wrong.tres" id="bark_whats_wrong"]
+[ext_resource type="Resource" uid="uid://dnksgv7nse817" path="res://content/characters/Courier/barks/what_about_payment.tres" id="bark_what_about_payment"]
+[ext_resource type="Resource" uid="uid://cgjnk0nug7jvi" path="res://content/characters/Courier/barks/what_do_we_do.tres" id="bark_what_do_we_do"]
+[ext_resource type="Resource" uid="uid://bwvgta8t1t7q" path="res://content/characters/Courier/barks/yeah_i_know.tres" id="bark_yeah_i_know"]
+[ext_resource type="Resource" uid="uid://dpf3gjv74jlh2" path="res://content/characters/Courier/barks/you_always_say_that.tres" id="bark_you_always_say_that"]
+[ext_resource type="Resource" uid="uid://ca68xuak01wlj" path="res://content/characters/Courier/barks/you_dont_say.tres" id="bark_you_dont_say"]
+[ext_resource type="Resource" uid="uid://ispdxd0pgaw8" path="res://content/characters/Courier/barks/you_too.tres" id="bark_you_too"]
+
+[sub_resource type="Resource" id="Representation_full"]
+script = ExtResource("1_representation")
+Head = ExtResource("43_equxd")
+Full = ExtResource("43_equxd")
+metadata/_custom_type_script = "uid://bu03xgo7s70kl"
+
+[resource]
+script = ExtResource("1_character")
+Id = "courier"
+Name = "The Courier"
+Representation = SubResource("Representation_full")
+Order = -5
+StartLocation = ExtResource("2_start")
+Barks = Array[ExtResource("bark_script")]([ExtResource("bark_hey_there"), ExtResource("bark_here_for_the_job"), ExtResource("bark_got_it"), ExtResource("bark_see_ya"), ExtResource("bark_wait_what"), ExtResource("bark_whats_the_deal"), ExtResource("bark_i_want_answers"), ExtResource("bark_whats_so_wrong"), ExtResource("bark_all_that_for_what"), ExtResource("bark_so_it_is_true"), ExtResource("bark_dont_know_about_this"), ExtResource("bark_my_job"), ExtResource("bark_told_ya"), ExtResource("bark_you_dont_say"), ExtResource("bark_short_on_time"), ExtResource("bark_what_about_payment"), ExtResource("bark_pleasure_doing_business"), ExtResource("bark_if_thats_all"), ExtResource("bark_delivery_for_you"), ExtResource("bark_nice_place"), ExtResource("bark_yeah_i_know"), ExtResource("bark_not_that_i_know_of"), ExtResource("bark_um_okay"), ExtResource("bark_sorry"), ExtResource("bark_huh"), ExtResource("bark_kinashi"), ExtResource("bark_corpos"), ExtResource("bark_dont_mess_with_me"), ExtResource("bark_cant_do_that"), ExtResource("bark_you_always_say_that"), ExtResource("bark_dont_be_a_sap"), ExtResource("bark_just_questions"), ExtResource("bark_whats_wrong"), ExtResource("bark_you_too"), ExtResource("bark_i_promise"), ExtResource("bark_what_do_we_do"), ExtResource("bark_open_it"), ExtResource("bark_no_better_than_them"), ExtResource("bark_damon"), ExtResource("bark_people_needed_to_know")])
+metadata/_custom_type_script = "uid://ci5knovqqo0rv"

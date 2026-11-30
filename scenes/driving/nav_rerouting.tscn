@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c8navrerouting"]
+
+[ext_resource type="Script" uid="uid://c8navspinner" path="res://src/driving/nodes/NavSpinnerNode.cs" id="1_spinner"]
+
+[node name="Rerouting" type="CenterContainer"]
+mouse_filter = 2
+
+[node name="Spinner" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_spinner")

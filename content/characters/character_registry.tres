@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CharacterRegistryResource" format=3 uid="uid://c15dy63ld72yt"]
+
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="1_agqmj"]
+[ext_resource type="Resource" uid="uid://cd8erm5m62gtl" path="res://content/characters/Father/father.tres" id="3_6abmn"]
+[ext_resource type="Resource" uid="uid://b4courierchr" path="res://content/characters/Courier/courier.tres" id="3_waa4t"]
+[ext_resource type="Resource" uid="uid://duvy0oib3s6m1" path="res://content/characters/Heiress/heiress.tres" id="4_waa4t"]
+[ext_resource type="Resource" uid="uid://2nnxaa1b4nt0" path="res://content/characters/Mechanic/mechanic.tres" id="5_vduf2"]
+[ext_resource type="Resource" uid="uid://dgd3pd3a123ar" path="res://content/characters/Shepard/shepard.tres" id="7_ui72x"]
+[ext_resource type="Resource" uid="uid://b7tpwkjy7bu2c" path="res://content/characters/Treasurer/treasurer.tres" id="8_hgu1j"]
+[ext_resource type="Script" uid="uid://dlarfss1trewd" path="res://src/characters/authoring/CharacterRegistryResource.cs" id="8_imlov"]
+[ext_resource type="Resource" uid="uid://d2reporterchr" path="res://content/characters/Reporter/reporter.tres" id="9_reporter"]
+
+[resource]
+script = ExtResource("8_imlov")
+Characters = Array[ExtResource("1_agqmj")]([ExtResource("3_waa4t"), ExtResource("3_6abmn"), ExtResource("4_waa4t"), ExtResource("5_vduf2"), ExtResource("9_reporter"), ExtResource("7_ui72x"), ExtResource("8_hgu1j")])

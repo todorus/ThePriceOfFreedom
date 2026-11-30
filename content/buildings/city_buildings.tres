@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BuildingsResource" format=3 uid="uid://ckckrjw6vb1x8"]
+
+[ext_resource type="Script" uid="uid://dtqoq7womw5um" path="res://src/buildings/authoring/BuildingsResource.cs" id="1_buildings"]
+
+[resource]
+script = ExtResource("1_buildings")
+MaxLot = 0.08
+metadata/_custom_type_script = "uid://dtqoq7womw5um"

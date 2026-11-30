@@ -1,0 +1,35 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!--
+    The game, and the only assembly Godot loads. It compiles every script Godot must find: src/ outside
+    models/, and the Godot halves of the addons (Godot registers C# scripts from this assembly only). The pure
+    code comes in as assemblies instead. See "Project structure" in docs/architecture.md.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="src\" />
+    <Compile Remove="tests/**/*.cs" />
+    <Compile Include="tests/godot/**/*.cs" Condition="'$(RunGodotVerification)' == 'true'" />
+    <Compile Remove="obj/**/*.cs" />
+    <!-- Command-line tools, built on their own (tools/<tool>/<tool>.csproj). -->
+    <Compile Remove="tools/**/*.cs" />
+    <!-- Compiled into InteractiveFiction.Domain and BlipsAndBlops. -->
+    <Compile Remove="src/*/models/**/*.cs" />
+    <Compile Remove="addons/blipsblops/*/models/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="InteractiveFiction.Domain.csproj" />
+    <ProjectReference Include="addons/blipsblops/BlipsAndBlops.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!--
+      Boundary checks: built with every game build (so the editor's Build catches a leak too), never referenced,
+      since this assembly compiles their sources itself.
+    -->
+    <ProjectReference Include="addons/blipsblops/BlipsAndBlops.Godot.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="addons/blipsblops_art_pipeline/BlipsAndBlops.ArtPipeline.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The game's domain, src/<feature>/models/. No Godot assembly is loaded. -->
+  <ItemGroup>
+    <ProjectReference Include="../../InteractiveFiction.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Compiles ink source in tests, so story functions are tested against real stories. -->
+    <PackageReference Include="Qyl27.Ink.Compiler" Version="1.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The game's stories, so tests can play the exact JSON the game loads and check it matches its source. -->
+    <None Include="../../content/stories/**/*.ink;../../content/stories/**/*.ink.json;../../content/stories/**/story.json" Link="stories/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The principals' bark sheets, so tests can check the story barks what they say. -->
+    <None Include="../../content/characters/**/bark_sheets/*.csv" Link="characters/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The location music tracks, so tests can check every #bgm_ tag a story writes names one. -->
+    <None Include="../../content/music/location/*.tres" Link="music/location/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The story the Godot mission verification plays, so its variables and outcome lines are checked too. -->
+    <None Include="../godot/*.ink;../godot/*.ink.json" Link="godot/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

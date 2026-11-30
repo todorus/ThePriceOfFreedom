@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c8remaindist"]
+
+[ext_resource type="Script" uid="uid://cbiffuvuw7px0" path="res://src/driving/nodes/RemainingDistanceNode.cs" id="1_remaining"]
+[ext_resource type="Theme" uid="uid://nfkm7iyj2qff" path="res://content/ui/driving_theme.tres" id="2_r4fm7"]
+
+[node name="RemainingDistance" type="CanvasLayer" unique_id=1240849357]
+script = ExtResource("1_remaining")
+
+[node name="Remaining" type="Label" parent="." unique_id=2142388727]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -352.0
+offset_top = -88.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_r4fm7")
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[connection signal="TextChanged" from="." to="Remaining" method="set_text"]

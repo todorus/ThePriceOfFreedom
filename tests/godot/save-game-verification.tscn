@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://di0wphlm7fmrx" path="res://tests/godot/SaveGameVerificationNode.cs" id="1"]
+
+[node name="SaveGameVerification" type="Node"]
+script = ExtResource("1")

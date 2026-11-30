@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bcreditentry1"]
+
+[ext_resource type="Script" uid="uid://camcdr7b5a5ts" path="res://src/credits/nodes/CreditEntryNode.cs" id="1_entry"]
+[ext_resource type="FontFile" uid="uid://cdljlcxjw3kxp" path="res://content/fonts/blinker/Blinker-Bold.ttf" id="2_role"]
+[ext_resource type="FontFile" uid="uid://rh8d8cqvpw5k" path="res://content/fonts/blinker/Blinker-Regular.ttf" id="3_name"]
+[ext_resource type="Script" uid="uid://cxosfshe7it54" path="res://addons/blipsblops/util/MirroredPlacementNode.cs" id="4_mirrored"]
+[ext_resource type="Script" uid="uid://c1b4xvt68hq63" path="res://src/credits/nodes/CreditImageNode.cs" id="5_image"]
+
+[node name="CreditEntry" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_entry")
+
+[node name="Text" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 64.0
+offset_right = -48.0
+offset_bottom = -64.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("4_mirrored")
+
+[node name="Role" type="Label" parent="Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_role")
+theme_override_font_sizes/font_size = 48
+text = "Role"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Name" type="Label" parent="Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_name")
+theme_override_font_sizes/font_size = 40
+text = "Name"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Image" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 64.0
+offset_right = -96.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_mirrored")
+
+[node name="Picture" type="Control" parent="Image"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_image")
+
+[connection signal="RoleChanged" from="." to="Text/Role" method="set_text"]
+[connection signal="RoleShown" from="." to="Text/Role" method="set_visible"]
+[connection signal="NameChanged" from="." to="Text/Name" method="set_text"]
+[connection signal="ImageCleared" from="." to="Image/Picture" method="Clear"]
+[connection signal="ImageChanged" from="." to="Image/Picture" method="ShowTexture"]
+[connection signal="ImageShown" from="." to="Image" method="set_visible"]
+[connection signal="MirroredChanged" from="." to="Text" method="OnMirroredChanged"]
+[connection signal="MirroredChanged" from="." to="Image" method="OnMirroredChanged"]

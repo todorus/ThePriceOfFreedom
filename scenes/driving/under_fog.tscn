@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bw6yjucs17trf"]
+
+[ext_resource type="Script" uid="uid://w62x2oqew435" path="res://src/driving/nodes/UnderFogNode.cs" id="1_fog"]
+[ext_resource type="Shader" uid="uid://kvc5ml6hg6xv" path="res://src/driving/nodes/under_fog.gdshader" id="2_shader"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wisps"]
+noise_type = 3
+frequency = 0.03
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_wisps"]
+noise = SubResource("FastNoiseLite_wisps")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fog"]
+shader = ExtResource("2_shader")
+shader_parameter/fog_top = -5.0
+shader_parameter/fade = 25.0
+shader_parameter/density = 0.012
+shader_parameter/thickening = 0.05
+shader_parameter/albedo = Color(0.3, 0.3, 0.45, 1)
+shader_parameter/glow_color = Color(0.51208884, 0.6497317, 0.92458844, 1)
+shader_parameter/deep_glow_color = Color(0.5035491, 0.5258253, 0.6930716, 1)
+shader_parameter/glow_depth = 90.0
+shader_parameter/glow_energy = 0.6
+shader_parameter/noise = SubResource("NoiseTexture3D_wisps")
+shader_parameter/noise_size = 70.0
+shader_parameter/wispiness = 0.8
+shader_parameter/drift = Vector3(2, 0.4, 1)
+
+[node name="UnderFog" type="FogVolume" unique_id=455932515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -65, 0)
+size = Vector3(460, 120, 340)
+material = SubResource("ShaderMaterial_fog")
+script = ExtResource("1_fog")

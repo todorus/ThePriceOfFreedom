@@ -1,0 +1,26 @@
+# Installs the Godot .NET editor (version: the pipeline variable godotVersion) and sets the GODOT variable
+# to its binary. With exportTemplates, also installs this OS's export templates, cached between runs.
+parameters:
+  - name: exportTemplates
+    type: boolean
+    default: false
+
+steps:
+  - pwsh: >
+      & '$(Build.SourcesDirectory)/.azure-pipelines/scripts/install-godot.ps1'
+      -Version '$(godotVersion)'
+      -InstallDir '$(Agent.ToolsDirectory)/godot/$(godotVersion)'
+    displayName: Install Godot $(godotVersion)
+
+  - ${{ if parameters.exportTemplates }}:
+      - task: Cache@2
+        displayName: Cache export templates
+        inputs:
+          key: 'godot-templates | "$(godotVersion)" | "$(Agent.OS)"'
+          path: $(Pipeline.Workspace)/godot-templates
+
+      - pwsh: >
+          & '$(Build.SourcesDirectory)/.azure-pipelines/scripts/install-export-templates.ps1'
+          -Version '$(godotVersion)'
+          -CacheDir '$(Pipeline.Workspace)/godot-templates'
+        displayName: Install export templates

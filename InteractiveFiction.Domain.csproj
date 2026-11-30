@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The game's domain: every src/<feature>/models/ folder. Plain .NET, so a model that reaches for Godot or the
+    Godot half of blipsblops fails to compile. It may use the pure half, BlipsAndBlops.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/*/models/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="addons/blipsblops/BlipsAndBlops.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The ink runtime (inkle's engine, published to NuGet by a fork): pure .NET, so the story models stay testable. -->
+    <PackageReference Include="Qyl27.Ink.Engine" Version="1.2.0" />
+  </ItemGroup>
+</Project>

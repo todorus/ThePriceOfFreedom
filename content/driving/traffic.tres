@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="TrafficResource" format=3]
+
+[ext_resource type="Script" path="res://src/driving/authoring/TrafficResource.cs" id="1_traffic"]
+
+[resource]
+script = ExtResource("1_traffic")

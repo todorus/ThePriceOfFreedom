@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LocationTrackResource" format=3 uid="uid://c8lmtbravolb1"]
+
+[ext_resource type="Script" uid="uid://b2uivwq33kobp" path="res://src/music/authoring/LocationTrackResource.cs" id="1_script"]
+[ext_resource type="AudioStream" uid="uid://dv65ygml134o3" path="res://content/music/location/SFX02_Atmos_Bravo Labs.ogg" id="2_stream"]
+
+[resource]
+script = ExtResource("1_script")
+Id = "bravo_labs"
+Stream = ExtResource("2_stream")

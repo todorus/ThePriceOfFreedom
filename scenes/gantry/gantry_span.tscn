@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c8gantryspan"]
+
+[ext_resource type="Script" uid="uid://cteh4yh4q13ov" path="res://src/driving/nodes/GantryFrameNode.cs" id="1_frame"]
+[ext_resource type="Script" uid="uid://cwl18crr24jmj" path="res://src/driving/nodes/GantryMultiMeshNode.cs" id="2_multimesh"]
+[ext_resource type="Script" uid="uid://ihc5juocm6p6" path="res://src/driving/nodes/SignSlotNode.cs" id="3_slot"]
+[ext_resource type="ArrayMesh" path="res://content/driving/gantry/span_truss.tres" id="4_truss"]
+[ext_resource type="PackedScene" uid="uid://c8signexitpl" path="res://scenes/gantry/signs/sign_exit.tscn" id="5_exit"]
+[ext_resource type="PackedScene" uid="uid://c8signcitypl" path="res://scenes/gantry/signs/sign_city.tscn" id="6_city"]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.58, 0.6, 0.66, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="MultiMesh" id="TrussMultiMesh"]
+transform_format = 1
+instance_count = 1
+mesh = ExtResource("4_truss")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[node name="Span" type="Node3D"]
+script = ExtResource("1_frame")
+
+[node name="Truss" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 0)
+material_override = SubResource("Steel")
+multimesh = SubResource("TrussMultiMesh")
+script = ExtResource("2_multimesh")
+
+[node name="SignLeft" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 7.1, 0.4)
+script = ExtResource("3_slot")
+Preview = ExtResource("5_exit")
+
+[node name="SignRight" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 7.1, 0.4)
+script = ExtResource("3_slot")
+Slot = 1
+Preview = ExtResource("6_city")
+
+[connection signal="Placed" from="." to="Truss" method="OnPlaced"]
+[connection signal="Placed" from="." to="SignLeft" method="OnPlaced"]
+[connection signal="Placed" from="." to="SignRight" method="OnPlaced"]

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Writes a CSV per principal character with every line they say in the story, read from its ink source.
+    Run it from anywhere in the repository with "dotnet run (two dashes)project tools/VoiceLineExport".
+    See src/voice/docs/voice-lines.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../InteractiveFiction.Domain.csproj" />
+  </ItemGroup>
+</Project>

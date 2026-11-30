@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://w0x1nfe5oumr"]
+
+[ext_resource type="Script" uid="uid://c1dy5apoknjqi" path="res://src/story/nodes/StoryNode.cs" id="1_story"]
+[ext_resource type="Script" uid="uid://c0k4xlohxv7f7" path="res://src/items/nodes/ItemStoryNode.cs" id="2_items"]
+[ext_resource type="Script" uid="uid://devskr0aluyok" path="res://src/characters/nodes/CharacterStoryNode.cs" id="3_characters"]
+[ext_resource type="Script" uid="uid://dtofd2oocagp3" path="res://src/locations/nodes/LocationStoryNode.cs" id="4_locations"]
+[ext_resource type="Script" uid="uid://b4iq0qvv7womc" path="res://src/time/nodes/TimeStoryNode.cs" id="5_time"]
+[ext_resource type="Script" uid="uid://d4f8xsqpp27jl" path="res://src/time/nodes/ClockStoryNode.cs" id="6_clock"]
+[ext_resource type="Script" uid="uid://3tjbv6l160ms" path="res://src/dialog/nodes/StageStoryNode.cs" id="6_stage"]
+[ext_resource type="Resource" uid="uid://bpef3ckd3a6ws" path="res://content/time/day_config.tres" id="7_2tlxm"]
+
+[node name="StoryScene" type="Node" unique_id=806594478]
+
+[node name="Story" type="Node" parent="." unique_id=1467280956]
+script = ExtResource("1_story")
+
+[node name="ItemStory" type="Node" parent="." unique_id=1200196741]
+script = ExtResource("2_items")
+
+[node name="CharacterStory" type="Node" parent="." unique_id=1369043846]
+script = ExtResource("3_characters")
+
+[node name="LocationStory" type="Node" parent="." unique_id=1462032701]
+script = ExtResource("4_locations")
+
+[node name="TimeStory" type="Node" parent="." unique_id=1162261976]
+script = ExtResource("5_time")
+
+[node name="ClockStory" type="Node" parent="." unique_id=1049812923]
+script = ExtResource("6_clock")
+Day = ExtResource("7_2tlxm")
+
+[node name="StageStory" type="Node" parent="." unique_id=1604837291]
+script = ExtResource("6_stage")

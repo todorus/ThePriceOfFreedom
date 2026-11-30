@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://xakmfg0yhfau"]
+
+[ext_resource type="Script" uid="uid://2ha2adw324ad" path="res://addons/blipsblops/scenes/nodes/SceneChangeButtonNode.cs" id="1_button"]
+[ext_resource type="Texture2D" uid="uid://isrk2uc8j54g" path="res://content/ui/start/capsule.jpg" id="1_s0oe1"]
+[ext_resource type="FontFile" uid="uid://c0bgi8fiow7ds" path="res://content/fonts/stormlight/Stormlight.ttf" id="2_fbjtm"]
+[ext_resource type="Theme" uid="uid://dsxfwh37awc5n" path="res://content/ui/dialog_theme.tres" id="2_trkcg"]
+[ext_resource type="PackedScene" uid="uid://c7citymapscn" path="res://scenes/city_map.tscn" id="3_map"]
+[ext_resource type="PackedScene" uid="uid://c8drivingscn" path="res://scenes/driving/driving.tscn" id="5_driving"]
+[ext_resource type="Script" uid="uid://drl2vrj2e3x8u" path="res://src/driving/nodes/DriveButtonNode.cs" id="6_drive"]
+[ext_resource type="PackedScene" uid="uid://dastoryimport" path="res://scenes/story_import.tscn" id="7_import"]
+[ext_resource type="AudioStream" uid="uid://c3824suc1a8h5" path="res://content/music/BGM04_Map 2 01.01.ogg" id="7_nxjfj"]
+[ext_resource type="Script" uid="uid://dgaig0y6rxdnq" path="res://src/menu/nodes/BuildNumberNode.cs" id="8_build"]
+[ext_resource type="PackedScene" uid="uid://c7optscrnscn" path="res://scenes/options_screen.tscn" id="9_options"]
+[ext_resource type="PackedScene" uid="uid://bcreditsmenu1" path="res://scenes/credits/credits.tscn" id="10_credits"]
+[ext_resource type="Script" uid="uid://hcpvq66eughe" path="res://src/menu/nodes/NewGameButtonNode.cs" id="11_new"]
+[ext_resource type="Script" uid="uid://fw6gqjqai22y" path="res://src/menu/nodes/ContinueButtonNode.cs" id="12_continue"]
+[ext_resource type="Script" uid="uid://ccs20re5ubu6b" path="res://src/menu/nodes/ClearSaveButtonNode.cs" id="13_clear"]
+[ext_resource type="PackedScene" uid="uid://c7newgameconf" path="res://scenes/new_game_confirm.tscn" id="14_confirm"]
+[ext_resource type="Script" uid="uid://6b4id0q7c12p" path="res://src/menu/nodes/QuitButtonNode.cs" id="15_quit"]
+[ext_resource type="Script" uid="uid://cosftchruixia" path="res://src/menu/nodes/DevToolsNode.cs" id="16_devtools"]
+[ext_resource type="Script" uid="uid://d3exdjhiojysa" path="res://src/music/nodes/MusicCueNode.cs" id="90_music_cue"]
+
+[node name="StartMenu" type="Control" unique_id=594926770]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="." unique_id=1153741133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_s0oe1")
+flip_h = true
+
+[node name="Title" type="Label" parent="." unique_id=562810625]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 2020.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0.99510103, 0.90875673, 0.94987756, 1)
+theme_override_colors/font_shadow_color = Color(0.21940112, 0.6409132, 5.7756904e-07, 0.6392157)
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("2_fbjtm")
+theme_override_font_sizes/font_size = 70
+text = "The Price 
+of Freedom"
+
+[node name="Menu" type="MarginContainer" parent="." unique_id=357512387]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -612.0
+offset_right = 405.0
+grow_vertical = 0
+theme = ExtResource("2_trkcg")
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 40
+
+[node name="Buttons" type="VBoxContainer" parent="Menu" unique_id=89640449]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Continue" type="Button" parent="Menu/Buttons" unique_id=1396648944]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+disabled = true
+text = "Continue"
+script = ExtResource("12_continue")
+Scene = ExtResource("3_map")
+
+[node name="Start" type="Button" parent="Menu/Buttons" unique_id=332719841]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "New game"
+script = ExtResource("11_new")
+Scene = ExtResource("3_map")
+
+[node name="Options" type="Button" parent="Menu/Buttons" unique_id=1622287386]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Options"
+
+[node name="Credits" type="Button" parent="Menu/Buttons" unique_id=1846203517]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Credits"
+script = ExtResource("1_button")
+Scene = ExtResource("10_credits")
+
+[node name="Quit" type="Button" parent="Menu/Buttons" unique_id=116253168]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Quit"
+script = ExtResource("15_quit")
+
+[node name="DevTools" type="VBoxContainer" parent="." unique_id=794092005]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -365.0
+offset_bottom = 228.0
+grow_horizontal = 0
+script = ExtResource("16_devtools")
+
+[node name="Label" type="Label" parent="DevTools" unique_id=1480418036]
+layout_mode = 2
+text = "Dev tools"
+
+[node name="Driving" type="Button" parent="DevTools" unique_id=4207366]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Driving test"
+script = ExtResource("6_drive")
+Scene = ExtResource("5_driving")
+
+[node name="ClearSave" type="Button" parent="DevTools" unique_id=543474621]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+disabled = true
+text = "Clear save"
+script = ExtResource("13_clear")
+
+[node name="StoryImport" parent="DevTools" unique_id=291577808 instance=ExtResource("7_import")]
+layout_mode = 2
+
+[node name="BuildNumber" type="Label" parent="." unique_id=1730514282]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -39.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="BuildNumberSource" type="Node" parent="." unique_id=1288104733]
+script = ExtResource("8_build")
+
+[node name="Music" type="Node" parent="." unique_id=900888316]
+script = ExtResource("90_music_cue")
+Id = "menu"
+Stream = ExtResource("7_nxjfj")
+
+[node name="OptionsScreen" parent="." unique_id=210141954 instance=ExtResource("9_options")]
+layout_mode = 1
+
+[node name="NewGameConfirm" parent="." unique_id=1025581482 instance=ExtResource("14_confirm")]
+
+[connection signal="ToastShown" from="Menu/Buttons/Continue" to="DevTools/StoryImport/Overlay/Toast" method="ShowMessage"]
+[connection signal="ConfirmationRequested" from="Menu/Buttons/Start" to="NewGameConfirm" method="popup_centered"]
+[connection signal="ToastShown" from="Menu/Buttons/Start" to="DevTools/StoryImport/Overlay/Toast" method="ShowMessage"]
+[connection signal="ready" from="Menu/Buttons/Start" to="Menu/Buttons/Start" method="grab_focus"]
+[connection signal="pressed" from="Menu/Buttons/Options" to="OptionsScreen" method="Open"]
+[connection signal="ToastShown" from="DevTools/ClearSave" to="DevTools/StoryImport/Overlay/Toast" method="ShowMessage"]
+[connection signal="Busy" from="DevTools/StoryImport" to="Menu/Buttons/Continue" method="SetBusy"]
+[connection signal="Busy" from="DevTools/StoryImport" to="Menu/Buttons/Start" method="set_disabled"]
+[connection signal="Busy" from="DevTools/StoryImport" to="Menu/Buttons/Options" method="set_disabled"]
+[connection signal="Busy" from="DevTools/StoryImport" to="Menu/Buttons/Credits" method="set_disabled"]
+[connection signal="Busy" from="DevTools/StoryImport" to="Menu/Buttons/Quit" method="set_disabled"]
+[connection signal="Busy" from="DevTools/StoryImport" to="DevTools/Driving" method="set_disabled"]
+[connection signal="Busy" from="DevTools/StoryImport" to="DevTools/ClearSave" method="SetBusy"]
+[connection signal="BuildNumberChanged" from="BuildNumberSource" to="BuildNumber" method="set_text"]
+[connection signal="Closed" from="OptionsScreen" to="Menu/Buttons/Options" method="grab_focus"]
+[connection signal="canceled" from="NewGameConfirm" to="Menu/Buttons/Start" method="grab_focus"]
+[connection signal="confirmed" from="NewGameConfirm" to="Menu/Buttons/Start" method="Confirm"]

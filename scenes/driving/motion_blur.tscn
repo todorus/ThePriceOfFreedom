@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c8motionblur"]
+
+[ext_resource type="Script" uid="uid://c2duna31tsh6t" path="res://src/driving/nodes/MotionBlurNode.cs" id="1_blur"]
+[ext_resource type="Script" uid="uid://kd6u1vc3bebk" path="res://src/driving/nodes/MotionBlurScreenNode.cs" id="2_screen"]
+[ext_resource type="Shader" uid="uid://63qva3shm1jo" path="res://src/driving/nodes/motion_blur.gdshader" id="3_shader"]
+[ext_resource type="Script" uid="uid://dypw0k7hrog10" path="res://src/driving/nodes/MotionBlurMaskNode.cs" id="4_mask"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("3_shader")
+shader_parameter/strength = 0.0
+shader_parameter/flow = Vector2(-1, 0)
+shader_parameter/falloff = 1.0
+shader_parameter/samples = 12
+
+[node name="MotionBlur" type="CanvasLayer"]
+layer = -1
+script = ExtResource("1_blur")
+
+[node name="Mask" type="SubViewport" parent="."]
+script = ExtResource("4_mask")
+
+[node name="Screen" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_blur")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_screen")
+
+[connection signal="StrengthChanged" from="." to="Screen" method="OnStrengthChanged"]
+[connection signal="FlowChanged" from="." to="Screen" method="OnFlowChanged"]
+[connection signal="StrengthChanged" from="." to="Mask" method="OnStrengthChanged"]
+[connection signal="MaskFramed" from="." to="Mask" method="OnFramed"]
+[connection signal="MaskChanged" from="Mask" to="Screen" method="OnMaskChanged"]

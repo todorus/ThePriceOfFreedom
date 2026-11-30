@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c8navigation"]
+
+[ext_resource type="Script" uid="uid://b3sb7jsegeord" path="res://src/driving/nodes/NavigationNode.cs" id="1_navigation"]
+[ext_resource type="Theme" uid="uid://nfkm7iyj2qff" path="res://content/ui/driving_theme.tres" id="2_ypw01"]
+[ext_resource type="Script" uid="uid://cesb4tqilrngy" path="res://src/driving/nodes/NavIconsNode.cs" id="5_icons"]
+[ext_resource type="PackedScene" uid="uid://5oafwu46kqxk" path="res://scenes/driving/nav_rerouting.tscn" id="6_rerouting"]
+[ext_resource type="PackedScene" uid="uid://c8navlane" path="res://scenes/driving/nav_lane.tscn" id="7_lane"]
+[ext_resource type="PackedScene" uid="uid://c8navfinish" path="res://scenes/driving/nav_finish.tscn" id="8_finish"]
+[ext_resource type="Script" uid="uid://cxosfshe7it54" path="res://addons/blipsblops/util/MirroredPlacementNode.cs" id="9_mirror"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 12.0
+content_margin_top = 16.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2, 0.2, 0.21, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Navigation" type="CanvasLayer" unique_id=1656552409]
+script = ExtResource("1_navigation")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1930175041]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -238.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_ypw01")
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("9_mirror")
+
+[node name="Layout" type="VBoxContainer" parent="Panel" unique_id=1904290401]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Icons" type="VBoxContainer" parent="Panel/Layout" unique_id=1492491615]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+script = ExtResource("5_icons")
+Lane = ExtResource("7_lane")
+Finish = ExtResource("8_finish")
+
+[node name="Distance" type="Label" parent="Panel/Layout" unique_id=829074734]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rerouting" parent="Panel" unique_id=1087769743 instance=ExtResource("6_rerouting")]
+visible = false
+layout_mode = 2
+
+[connection signal="DistanceChanged" from="." to="Panel/Layout/Distance" method="set_text"]
+[connection signal="GuidanceVisibilityChanged" from="." to="Panel/Layout" method="set_visible"]
+[connection signal="IconsChanged" from="." to="Panel/Layout/Icons" method="OnIconsChanged"]
+[connection signal="ReroutingChanged" from="." to="Panel/Rerouting" method="set_visible"]
+[connection signal="MirroredChanged" from="." to="Panel" method="OnMirroredChanged"]

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3 uid="uid://7741aynrehk8"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_vspaw"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="2_7xmgo"]
+
+[resource]
+script = ExtResource("2_7xmgo")
+Id = "garage"
+Name = "The Garage"
+metadata/_custom_type_script = "uid://poneqbahbady"

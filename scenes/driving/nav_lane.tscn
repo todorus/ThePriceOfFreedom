@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8navlane"]
+
+[ext_resource type="Script" uid="uid://bf2of47lwsfuf" path="res://src/driving/nodes/NavLaneNode.cs" id="1_lane"]
+[ext_resource type="Texture2D" uid="uid://c6yc2wqdoo1t5" path="res://content/driving/nav/lane_correct.svg" id="2_correct"]
+[ext_resource type="Texture2D" uid="uid://bsj7a3j18ggfk" path="res://content/driving/nav/lane_incorrect.svg" id="3_wrong"]
+
+[node name="Lane" type="TextureRect"]
+custom_minimum_size = Vector2(58.08, 26.4)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_lane")
+CorrectTexture = ExtResource("2_correct")
+WrongTexture = ExtResource("3_wrong")

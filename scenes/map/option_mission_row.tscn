@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b7mapmissrow"]
+
+[ext_resource type="Script" uid="uid://cp8wpplgwr0s7" path="res://src/locations/nodes/MapOptionRowNode.cs" id="1_row"]
+[ext_resource type="Texture2D" uid="uid://bmxofe5l7dcfm" path="res://content/ui/map/ListMissionActive.svg" id="2_active"]
+[ext_resource type="Texture2D" uid="uid://cfett5bt4wvxm" path="res://content/ui/map/ListMissionHover.svg" id="3_hover"]
+[ext_resource type="FontFile" uid="uid://rh8d8cqvpw5k" path="res://content/fonts/blinker/Blinker-Regular.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_active"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.07450981, 0.08235294, 0.35686275, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70980394, 0.78431374, 0.89411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 18.0
+bg_color = Color(0.4117647, 0.007843138, 0.3019608, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.99215686, 0.45882353, 0.84313726, 1)
+
+[node name="MissionRow" type="PanelContainer"]
+custom_minimum_size = Vector2(280, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_active")
+script = ExtResource("1_row")
+ActiveIcon = ExtResource("2_active")
+HoverIcon = ExtResource("3_hover")
+ActiveStyle = SubResource("StyleBoxFlat_active")
+HoverStyle = SubResource("StyleBoxFlat_hover")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Icon" type="TextureRect" parent="Content"]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_active")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="Label" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 22
+text = "Option"
+vertical_alignment = 1
+
+[connection signal="IconChanged" from="." to="Content/Icon" method="set_texture"]
+[connection signal="DescriptionChanged" from="." to="Content/Description" method="set_text"]
+[connection signal="TextColorChanged" from="." to="Content/Description" method="set_self_modulate"]

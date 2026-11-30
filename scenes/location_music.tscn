@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8locmusicscn"]
+
+[ext_resource type="Script" uid="uid://c1i5c1uiyt65e" path="res://src/music/nodes/LocationMusicNode.cs" id="1_node"]
+[ext_resource type="Resource" uid="uid://c8lmtgarage01" path="res://content/music/location/garage.tres" id="2_garage"]
+[ext_resource type="Resource" uid="uid://c8lmthighgdn1" path="res://content/music/location/high_garden.tres" id="3_high_garden"]
+[ext_resource type="Resource" uid="uid://c8lmtkinashi1" path="res://content/music/location/kinashi_tower.tres" id="4_kinashi_tower"]
+[ext_resource type="Resource" uid="uid://c8lmtbravolb1" path="res://content/music/location/bravo_labs.tres" id="5_bravo_labs"]
+[ext_resource type="Script" uid="uid://b2uivwq33kobp" path="res://src/music/authoring/LocationTrackResource.cs" id="6_track"]
+
+[node name="LocationMusic" type="Node"]
+process_mode = 3
+script = ExtResource("1_node")
+Tracks = Array[ExtResource("6_track")]([ExtResource("2_garage"), ExtResource("3_high_garden"), ExtResource("4_kinashi_tower"), ExtResource("5_bravo_labs")])

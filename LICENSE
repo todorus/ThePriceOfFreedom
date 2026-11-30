@@ -1,0 +1,14 @@
+Copyright (c) 2026 Theo van den Bogaart. All rights reserved.
+
+This repository is published only so that its source code can be viewed, as an entry to GitHub Game Off 2026.
+
+No licence is granted to use, copy, modify, merge, publish, distribute, sublicense, sell, or create derivative works
+of any part of it, in whole or in part, by any means or for any purpose, including training or evaluating machine
+learning or AI models.
+
+The only exception is what the GitHub Terms of Service require of a public repository: viewing it and forking it on
+GitHub. That grants no right to use, modify or redistribute any part of it outside GitHub.
+
+Third-party components keep their own licences:
+- addons/bungee: MIT, see addons/bungee/LICENSE.txt
+- addons/rider-plugin: MIT, see addons/rider-plugin/LICENCE

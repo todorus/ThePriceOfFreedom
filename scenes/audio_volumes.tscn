@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c7audiovolscn"]
+
+[ext_resource type="Script" uid="uid://drb1cxf7k5fwf" path="res://src/audio/nodes/AudioVolumesNode.cs" id="1_node"]
+
+[node name="AudioVolumes" type="Node"]
+script = ExtResource("1_node")

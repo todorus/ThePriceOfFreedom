@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cbib32i26ly2s"]
+
+[ext_resource type="Script" uid="uid://b2qvvkfhgdgy0" path="res://src/driving/nodes/CarNode.cs" id="1_car"]
+[ext_resource type="Material" uid="uid://j34xefx2246a" path="res://content/driving/materials/SingleColorCarA.tres" id="2_2cv6w"]
+[ext_resource type="ArrayMesh" uid="uid://dnqqa4j3hr1kg" path="res://Assets/Synty/PolygonSciFiCity/Models/extracted/SM_Veh_Future_01.res" id="3_0p3jq"]
+[ext_resource type="Material" uid="uid://cb2tlfo6e3aw8" path="res://content/driving/materials/PolygonScifi_01_A_mat.tres" id="3_ivkef"]
+[ext_resource type="Script" uid="uid://dpd836i3pfckv" path="res://src/driving/nodes/CarMaterialMeshNode.cs" id="5_6oywg"]
+[ext_resource type="Material" uid="uid://bef0akvyui7pr" path="res://content/driving/materials/PolygonScifi_01_B_mat.tres" id="6_4eioi"]
+[ext_resource type="ArrayMesh" uid="uid://b2vike3ie3oox" path="res://Assets/Synty/PolygonSciFiCity/Models/extracted/SM_Veh_Future_01_Glass.res" id="7_4eioi"]
+[ext_resource type="Material" uid="uid://cinu5ecewu54g" path="res://content/driving/materials/PolygonScifi_01_C_mat.tres" id="7_g267l"]
+[ext_resource type="Material" uid="uid://c54aexqclvcxn" path="res://content/driving/materials/PolygonScifi_01_D_mat.tres" id="8_ar37y"]
+[ext_resource type="Material" uid="uid://bp16ogac71er7" path="res://Assets/Synty/PolygonSciFiCity/Materials/Misc/Glass_Vehicles_01_mat.tres" id="8_g267l"]
+[ext_resource type="Material" uid="uid://dmatlm7x6djtd" path="res://content/driving/materials/PolygonScifi_01_E_mat.tres" id="9_0nndd"]
+[ext_resource type="ArrayMesh" uid="uid://c7322xf7blhem" path="res://Assets/Synty/PolygonSciFiCity/Models/extracted/SM_Veh_Future_01SteeringW.res" id="9_ar37y"]
+[ext_resource type="Material" uid="uid://ckhl0vymcf3ed" path="res://Assets/Synty/PolygonSciFiCity/Materials/Alts/PolygonScifi_01_A_mat.tres" id="10_0nndd"]
+[ext_resource type="Material" uid="uid://djvifkir60axi" path="res://content/driving/materials/car_lines_mat.tres" id="11_lines"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(1.9, 1.5, 3.6991944)
+
+[sub_resource type="StandardMaterial3D" id="FrontLampMaterial"]
+albedo_color = Color(1, 0.92, 0.8, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.8, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="FrontLampMesh"]
+material = SubResource("FrontLampMaterial")
+size = Vector3(0.35, 0.175, 0.175)
+
+[sub_resource type="StandardMaterial3D" id="TailLampMaterial"]
+albedo_color = Color(1, 0.08, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.08, 0.12, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="TailLampMesh"]
+material = SubResource("TailLampMaterial")
+size = Vector3(0.35, 0.175, 0.175)
+
+[node name="TrafficCar" type="AnimatableBody3D" unique_id=1807292236]
+collision_mask = 0
+script = ExtResource("1_car")
+Bounds = SubResource("Bounds")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1462709077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.05418682)
+shape = SubResource("Bounds")
+
+[node name="Headlight" type="Node3D" parent="." unique_id=981594893]
+transform = Transform3D(1, 0, 0, 0, 0.9580795, 0.28650242, 0, -0.28650242, 0.9580795, 0, 0.6, -1.3313621)
+
+[node name="Beam" type="SpotLight3D" parent="Headlight" unique_id=1101209556]
+transform = Transform3D(1, 0, 0, 0, 0.9902681, 0.13917312, 0, -0.13917312, 0.9902681, -0.61602485, 0, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 20.0
+light_volumetric_fog_energy = 0.0
+spot_range = 28.0
+spot_angle = 30.0
+
+[node name="Beam2" type="SpotLight3D" parent="Headlight" unique_id=126684475]
+transform = Transform3D(1, 0, 0, 0, 0.9902681, 0.13917312, 0, -0.13917312, 0.9902681, 0.67238855, 0, 0)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 20.0
+light_volumetric_fog_energy = 0.0
+spot_range = 28.0
+spot_angle = 30.0
+
+[node name="HeadlightLeft" type="MeshInstance3D" parent="Headlight" unique_id=491091820]
+transform = Transform3D(1, 0, 0, 0, 0.9580795, -0.28650242, 0, 0.28650242, 0.9580795, -0.65, 0.025068998, -0.083832026)
+cast_shadow = 0
+mesh = SubResource("FrontLampMesh")
+
+[node name="HeadlightRight" type="MeshInstance3D" parent="Headlight" unique_id=2124720470]
+transform = Transform3D(1, 0, 0, 0, 0.9580795, -0.28650242, 0, 0.28650242, 0.9580795, 0.65, 0.025068998, -0.083832026)
+cast_shadow = 0
+mesh = SubResource("FrontLampMesh")
+
+[node name="SM_Veh_Future_01" type="MeshInstance3D" parent="." unique_id=434779497]
+transform = Transform3D(-0.75, 0, -1.13246855e-07, 0, 0.75, 0, 1.13246855e-07, 0, -0.75, 0.004, 0, 0.021)
+material_override = ExtResource("2_2cv6w")
+material_overlay = ExtResource("11_lines")
+gi_mode = 2
+mesh = ExtResource("3_0p3jq")
+script = ExtResource("5_6oywg")
+Materials = Array[Material]([ExtResource("3_ivkef"), ExtResource("6_4eioi"), ExtResource("7_g267l"), ExtResource("8_ar37y"), ExtResource("9_0nndd")])
+
+[node name="SM_Veh_Future_01_Glass" type="MeshInstance3D" parent="SM_Veh_Future_01" unique_id=294201794]
+gi_mode = 2
+mesh = ExtResource("7_4eioi")
+surface_material_override/0 = ExtResource("8_g267l")
+
+[node name="SM_Veh_Future_01SteeringW" type="MeshInstance3D" parent="SM_Veh_Future_01" unique_id=1283133591]
+transform = Transform3D(1, 0, 0, 0, 0.9099016, -0.41482413, 0, 0.41482413, 0.9099016, 0.39570686, 0.95859355, 0.4404356)
+material_overlay = ExtResource("11_lines")
+gi_mode = 2
+mesh = ExtResource("9_ar37y")
+surface_material_override/0 = ExtResource("10_0nndd")
+
+[node name="TailLight" type="Node3D" parent="." unique_id=1556492169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7826462)
+visible = false
+
+[node name="TailLightLeft" type="MeshInstance3D" parent="TailLight" unique_id=2055561385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.6, 0.07642102)
+cast_shadow = 0
+mesh = SubResource("TailLampMesh")
+
+[node name="TailLightRight" type="MeshInstance3D" parent="TailLight" unique_id=1890926485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.6, 0.07642102)
+cast_shadow = 0
+mesh = SubResource("TailLampMesh")

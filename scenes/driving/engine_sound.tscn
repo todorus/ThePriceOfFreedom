@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c8enginesnd"]
+
+[ext_resource type="Script" uid="uid://tyblikbol4sj" path="res://src/driving/nodes/EngineSoundNode.cs" id="1_engine"]
+[ext_resource type="Script" uid="uid://cltr21prlnlv4" path="res://src/driving/nodes/bike_engine_audio.gd" id="2_audio"]
+
+[node name="EngineSound" type="Node" unique_id=1150708087]
+script = ExtResource("1_engine")
+
+[node name="Audio" type="Node3D" parent="." unique_id=2146923481]
+script = ExtResource("2_audio")
+live_input_mode = 1
+automatic_load_from_rpm = false
+engine_start_rpm_kick = 0.0
+highs_enabled = false
+output_headroom_db = 0.0
+hard_limiter_pre_gain_db = 0.0
+reverb_preset = 2
+transmission_enabled = false
+shift_up_sound_volume = 0.0
+shift_down_sound_volume = 0.0
+
+[connection signal="LiveInputsChanged" from="." to="Audio" method="update_live_inputs"]
+[connection signal="SkidChanged" from="." to="Audio" method="update_skid"]
+[connection signal="Started" from="." to="Audio" method="start_engine"]

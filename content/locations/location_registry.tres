@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LocationRegistryResource" format=3 uid="uid://c8locregistry"]
+
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="1_location"]
+[ext_resource type="Script" uid="uid://b7y42y2cgbj1o" path="res://src/locations/authoring/LocationRegistryResource.cs" id="2_registry"]
+[ext_resource type="Resource" uid="uid://gcxxbfct14n0" path="res://content/locations/BravoLabs.tres" id="3_bravo"]
+[ext_resource type="Resource" uid="uid://7741aynrehk8" path="res://content/locations/Garage.tres" id="4_garage"]
+[ext_resource type="Resource" uid="uid://bt6ljn5lou7pv" path="res://content/locations/HighGarden.tres" id="5_highgarden"]
+[ext_resource type="Resource" uid="uid://ueokjgpc215b" path="res://content/locations/KinashiTower.tres" id="6_kinashi"]
+[ext_resource type="Resource" uid="uid://cqx3yul2xrogp" path="res://content/locations/PowerSubstation.tres" id="7_oldplace"]
+[ext_resource type="Resource" uid="uid://jflfd376akrf" path="res://content/locations/YamamotoMemorialHospital.tres" id="8_hospital"]
+[ext_resource type="Resource" uid="uid://c8locregistrar" path="res://content/locations/Registrar.tres" id="9_registrar"]
+
+[resource]
+script = ExtResource("2_registry")
+Locations = Array[ExtResource("1_location")]([ExtResource("3_bravo"), ExtResource("4_garage"), ExtResource("5_highgarden"), ExtResource("6_kinashi"), ExtResource("7_oldplace"), ExtResource("8_hospital"), ExtResource("9_registrar")])

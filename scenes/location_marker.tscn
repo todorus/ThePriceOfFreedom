@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://c8locmarkers"]
+
+[ext_resource type="Script" uid="uid://dalwf5k3a360l" path="res://src/locations/nodes/LocationMarkerNode.cs" id="1_marker"]
+[ext_resource type="Script" uid="uid://jh6ruky3wnio" path="res://src/locations/nodes/MarkerStemNode.cs" id="2_stem"]
+[ext_resource type="Script" uid="uid://dpkmumn4aqha7" path="res://src/locations/nodes/MarkerDotNode.cs" id="3_dot"]
+[ext_resource type="Script" uid="uid://cubrlbvur5ndo" path="res://addons/blipsblops/util/ScreenAnchorNode.cs" id="4_anchor"]
+[ext_resource type="Script" uid="uid://bu262b10dcwfo" path="res://addons/blipsblops/util/ScreenFollowerNode.cs" id="5_follower"]
+[ext_resource type="Script" uid="uid://dvee72rw88gqf" path="res://src/locations/nodes/MapOptionsNode.cs" id="6_options"]
+[ext_resource type="PackedScene" uid="uid://b7mapconvicon" path="res://scenes/map/option_conversation_icon.tscn" id="7_conversation"]
+[ext_resource type="PackedScene" uid="uid://b7mapmissicon" path="res://scenes/map/option_mission_icon.tscn" id="8_mission"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dot"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(0.2, 1, 0.35, 1)
+emission_energy_multiplier = 2.5
+disable_receive_shadows = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dot"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.02
+radial_segments = 24
+rings = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_name"]
+font_size = 16
+outline_size = 4
+outline_color = Color(0, 0.08, 0.02, 1)
+
+[node name="LocationMarker" type="Node3D"]
+script = ExtResource("1_marker")
+
+[node name="Dot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_dot")
+mesh = SubResource("CylinderMesh_dot")
+script = ExtResource("3_dot")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+script = ExtResource("2_stem")
+Color = Color(0.2, 1, 0.35, 1)
+
+[node name="Anchor" type="Node3D" parent="Head"]
+script = ExtResource("4_anchor")
+
+[node name="Follower" type="Control" parent="Head/Anchor"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("5_follower")
+
+[node name="Layout" type="VBoxContainer" parent="Head/Anchor/Follower"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="Name" type="Label" parent="Head/Anchor/Follower/Layout"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Location"
+label_settings = SubResource("LabelSettings_name")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Icons" type="HBoxContainer" parent="Head/Anchor/Follower/Layout"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("6_options")
+Conversation = ExtResource("7_conversation")
+Mission = ExtResource("8_mission")
+
+[connection signal="NameChanged" from="." to="Head/Anchor/Follower/Layout/Name" method="set_text"]
+[connection signal="ColorChanged" from="." to="Head/Anchor/Follower/Layout/Name" method="set_self_modulate"]
+[connection signal="ColorChanged" from="." to="Dot" method="ShowColor"]
+[connection signal="ColorChanged" from="." to="Head" method="ShowColor"]
+[connection signal="GlowChanged" from="." to="Dot" method="ShowGlow"]
+[connection signal="DotLiftChanged" from="." to="Dot" method="ShowLift"]
+[connection signal="HeadTransparencyChanged" from="." to="Head" method="ShowTransparency"]
+[connection signal="HeadTransparencyChanged" from="." to="Head/Anchor/Follower" method="ShowTransparency"]
+[connection signal="OptionsChanged" from="." to="Head/Anchor/Follower/Layout/Icons" method="ShowOptions"]
+[connection signal="ScreenPositionChanged" from="Head/Anchor" to="Head/Anchor/Follower" method="OnScreenPositionChanged"]
+[connection signal="OnScreenChanged" from="Head/Anchor" to="Head/Anchor/Follower" method="set_visible"]
+[connection signal="OptionHovered" from="Head/Anchor/Follower/Layout/Icons" to="." method="OnOptionHovered"]
+[connection signal="OptionUnhovered" from="Head/Anchor/Follower/Layout/Icons" to="." method="OnOptionUnhovered"]
+[connection signal="OptionPressed" from="Head/Anchor/Follower/Layout/Icons" to="." method="OnOptionPressed"]
+[connection signal="HeadVisibleChanged" from="." to="Head" method="set_visible"]

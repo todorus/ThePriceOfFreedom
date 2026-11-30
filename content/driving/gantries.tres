@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GantryResource" format=3]
+
+[ext_resource type="Script" uid="uid://55iq3km1jxkh" path="res://src/driving/authoring/GantryResource.cs" id="1_gantry"]
+
+[resource]
+script = ExtResource("1_gantry")
+Seed = 1
+Spacing = 400.0
+SpacingJitter = 0.4
+StartClearance = 150.0
+EndMargin = 20.0

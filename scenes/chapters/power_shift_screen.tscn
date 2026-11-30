@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bpowershift01"]
+
+[ext_resource type="Script" uid="uid://c6y28cho4n4uo" path="res://src/chapters/nodes/PowerShiftScreenNode.cs" id="1_screen"]
+[ext_resource type="Script" uid="uid://ci5knovqqo0rv" path="res://src/characters/authoring/CharacterResource.cs" id="2_character"]
+[ext_resource type="Resource" uid="uid://duvy0oib3s6m1" path="res://content/characters/Heiress/heiress.tres" id="3_heiress"]
+[ext_resource type="Resource" uid="uid://b7tpwkjy7bu2c" path="res://content/characters/Treasurer/treasurer.tres" id="4_treasurer"]
+[ext_resource type="Resource" uid="uid://dgd3pd3a123ar" path="res://content/characters/Shepard/shepard.tres" id="5_shepard"]
+[ext_resource type="FontFile" uid="uid://cegfc4o7xou3g" path="res://content/fonts/blinker/Blinker-SemiBold.ttf" id="6_heading"]
+[ext_resource type="Script" uid="uid://b8ih3jw7il6vs" path="res://src/chapters/nodes/CharacterPowersNode.cs" id="7_list"]
+[ext_resource type="PackedScene" uid="uid://bcharpower01" path="res://scenes/chapters/character_power.tscn" id="8_entry"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Content:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_shift"]
+resource_name = "shift"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Center/Content:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.4, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_screen"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"shift": SubResource("Animation_shift")
+}
+
+[node name="PowerShiftScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+Characters = Array[ExtResource("2_character")]([ExtResource("3_heiress"), ExtResource("4_treasurer"), ExtResource("5_shepard")])
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 56
+
+[node name="Header" type="Label" parent="Center/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_heading")
+theme_override_font_sizes/font_size = 48
+text = "Power is shifting"
+horizontal_alignment = 1
+
+[node name="Characters" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 72
+alignment = 1
+script = ExtResource("7_list")
+Entry = ExtResource("8_entry")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_screen")
+}
+
+[connection signal="PowerShifted" from="." to="Center/Content/Characters" method="ShowPowers"]
+[connection signal="Opened" from="." to="AnimationPlayer" method="play" binds= ["shift"]]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="OnAnimationFinished"]

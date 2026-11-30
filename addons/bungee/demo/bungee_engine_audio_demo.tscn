@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbltq6ujxkio2"]
+
+[ext_resource type="Script" uid="uid://c4ffaaxpuipsr" path="res://addons/bungee/bungee_engine_audio.gd" id="1_engine"]
+[ext_resource type="Script" uid="uid://d1fcef6b5xjwy" path="res://addons/bungee/bungee_vehicle_simulator.gd" id="2_simulator"]
+[ext_resource type="Script" uid="uid://bsdohahocjw4r" path="res://addons/bungee/bungee_simulator_ui.gd" id="3_ui"]
+
+[node name="BungeeEngineAudioDemo" type="Node3D" unique_id=241681756]
+script = ExtResource("1_engine")
+
+[node name="BungeeVehicleSimulator" type="Node3D" parent="." unique_id=710244967]
+script = ExtResource("2_simulator")
+
+[node name="BungeeSimulatorUI" type="CanvasLayer" parent="BungeeVehicleSimulator" unique_id=1885625163]
+script = ExtResource("3_ui")

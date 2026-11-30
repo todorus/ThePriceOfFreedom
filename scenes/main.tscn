@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://qqj06ibg08ir"]
+
+[ext_resource type="Script" uid="uid://0eujq1ws8nq" path="res://addons/blipsblops/eventbus/nodes/EventBusNode.cs" id="1_bus"]
+[ext_resource type="Script" uid="uid://c5tdmg4tt7pk" path="res://addons/blipsblops/scenes/nodes/SceneSwitcherNode.cs" id="2_switcher"]
+[ext_resource type="PackedScene" uid="uid://xakmfg0yhfau" path="res://scenes/start_menu.tscn" id="3_menu"]
+[ext_resource type="Script" uid="uid://d246qb31viinj" path="res://src/world/nodes/WorldStateNode.cs" id="4_world"]
+[ext_resource type="Resource" uid="uid://c5gameworld" path="res://content/world.tres" id="5_world"]
+
+[node name="Main" type="Node" unique_id=553885003]
+
+[node name="EventBus" type="Node" parent="." unique_id=1480310470]
+script = ExtResource("1_bus")
+
+[node name="WorldState" type="Node" parent="." unique_id=1498454713]
+script = ExtResource("4_world")
+World = ExtResource("5_world")
+
+[node name="SceneSwitcher" type="Node" parent="." unique_id=935021756]
+script = ExtResource("2_switcher")
+StartScene = ExtResource("3_menu")
+
+[connection signal="Registered" from="EventBus" to="SceneSwitcher" method="OnSceneRegistered"]
+[connection signal="Unregistered" from="EventBus" to="SceneSwitcher" method="OnSceneUnregistered"]
+[connection signal="SceneLoaded" from="SceneSwitcher" to="EventBus" method="Register"]
+[connection signal="SceneUnloading" from="SceneSwitcher" to="EventBus" method="Unregister"]

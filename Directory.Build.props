@@ -1,0 +1,18 @@
+<Project>
+  <!--
+    Every project except the game and the tests keeps its bin/ and obj/ under .godot/mono/temp/<project>/.
+    The libraries live inside the Godot project, so their default bin/ and obj/ would be imported by Godot
+    and their generated .cs files compiled by InteractiveFiction, which globs every .cs it contains.
+    Godot.NET.Sdk sets OutputPath and IntermediateOutputPath before this file is imported, so they are
+    overridden here too.
+  -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'InteractiveFiction' and !$(MSBuildProjectName.EndsWith('.Tests'))">
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory).godot/mono/temp/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory).godot/mono/temp/bin/$(MSBuildProjectName)/</BaseOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UsingGodotNETSdk)' == 'true' and '$(MSBuildProjectName)' != 'InteractiveFiction'">
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)$(Configuration)/</IntermediateOutputPath>
+    <OutputPath>$(BaseOutputPath)$(Configuration)/</OutputPath>
+  </PropertyGroup>
+</Project>

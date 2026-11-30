@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c8gantryfull"]
+
+[ext_resource type="Script" uid="uid://cteh4yh4q13ov" path="res://src/driving/nodes/GantryFrameNode.cs" id="1_frame"]
+[ext_resource type="PackedScene" uid="uid://c8gantrycolm" path="res://scenes/gantry/gantry_column.tscn" id="2_column"]
+[ext_resource type="PackedScene" uid="uid://c8gantryspan" path="res://scenes/gantry/gantry_span.tscn" id="3_span"]
+
+[node name="Gantry" type="Node3D"]
+script = ExtResource("1_frame")
+
+[node name="ColumnLeft" parent="." instance=ExtResource("2_column")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 0, 0)
+
+[node name="ColumnRight" parent="." instance=ExtResource("2_column")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.4, 0, 0)
+
+[node name="Span" parent="." instance=ExtResource("3_span")]
+
+[connection signal="Placed" from="." to="ColumnLeft" method="OnPlaced"]
+[connection signal="Placed" from="." to="ColumnRight" method="OnPlaced"]
+[connection signal="Placed" from="." to="Span" method="OnPlaced"]

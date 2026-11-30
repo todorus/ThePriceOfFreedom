@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LocationResource" format=3 uid="uid://cqx3yul2xrogp"]
+
+[ext_resource type="Script" uid="uid://mq7ek2mfg0mg" path="res://src/items/authoring/QuantityResource.cs" id="1_uwwt7"]
+[ext_resource type="Script" uid="uid://poneqbahbady" path="res://src/locations/authoring/LocationResource.cs" id="2_miyjt"]
+
+[resource]
+script = ExtResource("2_miyjt")
+Id = "power_substation"
+Name = "Power Substation"
+metadata/_custom_type_script = "uid://poneqbahbady"

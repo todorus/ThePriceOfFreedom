@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://nfkm7iyj2qff"]
+
+[ext_resource type="FontFile" uid="uid://cdljlcxjw3kxp" path="res://content/fonts/blinker/Blinker-Bold.ttf" id="1_rnwow"]
+
+[resource]
+Label/fonts/font = ExtResource("1_rnwow")
